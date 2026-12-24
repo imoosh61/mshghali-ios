@@ -5,575 +5,1084 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>مشغّلي</title>
 <style>
-:root{--fs:20px;--pw:190px;--radius:16px}
-html[data-theme="calm"]{--bg:#0d1622;--bg2:#12202f;--card:#18293c;--text:#eef4f8;--muted:#9db4c6;--accent:#5fd4b8;--accent2:#7fb6d9;--focus:#5fd4b8;--border:#24405c}
-html[data-theme="oled"]{--bg:#000000;--bg2:#0a0a0c;--card:#141418;--text:#f5f5f7;--muted:#a1a1aa;--accent:#e8e8ec;--accent2:#8e8e99;--focus:#ffffff;--border:#26262e}
-html[data-theme="light"]{--bg:#f2f5f7;--bg2:#e6edf2;--card:#ffffff;--text:#16232e;--muted:#5b7183;--accent:#0e8a6d;--accent2:#2a6f9e;--focus:#0e8a6d;--border:#cfdce6}
-html[data-theme="gold"]{--bg:#171208;--bg2:#211a0d;--card:#2b2213;--text:#f7ecd4;--muted:#c4ab7d;--accent:#e3b959;--accent2:#b98a3e;--focus:#e3b959;--border:#4a3a1c}
-html[data-theme="mint"]{--bg:#0a1f1a;--bg2:#0f2b23;--card:#14362c;--text:#e9f7f1;--muted:#93c4b2;--accent:#4fe0ae;--accent2:#37b8a5;--focus:#4fe0ae;--border:#1f5240}
-html[data-theme="purple"]{--bg:#150f26;--bg2:#1d1533;--card:#261c44;--text:#f1ebff;--muted:#b3a4d9;--accent:#b18cff;--accent2:#7c5cd6;--focus:#b18cff;--border:#3a2b66}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:var(--fs);overflow:hidden;height:100vh;transition:background .4s,color .4s}
+:root{--radius:14px}
+html[data-theme="calm"]{--bg:#0b1420;--bg2:#101e2e;--card:#16283d;--text:#eef4f8;--muted:#9db4c6;--accent:#5fd4b8;--accent2:#7fb6d9;--border:#223e5a}
+html[data-theme="oled"]{--bg:#000;--bg2:#0a0a0c;--card:#15151a;--text:#f5f5f7;--muted:#a1a1aa;--accent:#e8e8ec;--accent2:#8e8e99;--border:#26262e}
+html[data-theme="light"]{--bg:#eef3f6;--bg2:#e2ebf1;--card:#fff;--text:#16232e;--muted:#5b7183;--accent:#0e8a6d;--accent2:#2a6f9e;--border:#cfdce6}
+html[data-theme="gold"]{--bg:#150f07;--bg2:#201809;--card:#2b2213;--text:#f7ecd4;--muted:#c4ab7d;--accent:#e3b959;--accent2:#b98a3e;--border:#4a3a1c}
+html[data-theme="mint"]{--bg:#081c16;--bg2:#0d2a21;--card:#13352a;--text:#e9f7f1;--muted:#93c4b2;--accent:#4fe0ae;--accent2:#37b8a5;--border:#1f5240}
+html[data-theme="purple"]{--bg:#120c22;--bg2:#1a1230;--card:#251b42;--text:#f1ebff;--muted:#b3a4d9;--accent:#b18cff;--accent2:#7c5cd6;--border:#3a2b66}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-:focus{outline:none}
-.foc:focus,.foc.focused{outline:3px solid var(--focus);outline-offset:2px;transform:scale(1.05);z-index:5;position:relative;box-shadow:0 10px 34px rgba(0,0,0,.45)}
-.foc{transition:transform .18s ease,outline-color .18s;border-radius:var(--radius)}
-#app{display:flex;height:100vh}
-#side{width:230px;flex:0 0 230px;background:color-mix(in srgb,var(--bg2) 88%,transparent);border-inline-end:1px solid var(--border);padding:26px 16px;display:flex;flex-direction:column;gap:8px}
-#logo{font-size:1.7em;font-weight:800;padding:4px 12px 18px}
-#logo span{color:var(--accent)}
-.navbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:13px 14px;border-radius:12px;color:var(--muted);font-weight:600}
-.navbtn.active{background:var(--card);color:var(--text)}
-.navbtn .ic{font-size:1.15em;width:1.4em;text-align:center}
-#sideFoot{margin-top:auto;color:var(--muted);font-size:.78em;padding:10px 12px;line-height:1.7}
-main{flex:1;overflow-y:auto;padding:30px 40px 60px;scroll-behavior:smooth}
-h1{font-size:1.9em;margin-bottom:6px}
-.sub{color:var(--muted);margin-bottom:22px}
-.rowTitle{font-size:1.25em;font-weight:800;margin:26px 0 12px}
-.row{display:flex;gap:16px;overflow-x:auto;padding:10px 4px 16px;scrollbar-width:none}
-.row::-webkit-scrollbar{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pw),1fr));gap:18px;padding:10px 4px}
-.card{flex:0 0 var(--pw);width:var(--pw);text-align:start;background:var(--card);border:1px solid var(--border);overflow:hidden;padding:0}
-.grid .card{width:auto}
-.poster{height:calc(var(--pw)*1.42);position:relative;display:flex;align-items:flex-end;padding:14px;overflow:hidden}
-.poster .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:4.2em;font-weight:900;color:rgba(255,255,255,.22)}
-.poster .pt{position:relative;font-weight:800;font-size:1.02em;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6);line-height:1.35}
-.poster .badge{position:absolute;top:10px;inset-inline-start:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:2px 9px;font-size:.72em;font-weight:700}
-.meta{padding:11px 13px 13px}
-.meta .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta .en{color:var(--muted);font-size:.8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:end}
-.meta .m{color:var(--muted);font-size:.8em;margin-top:4px}
-.prog{height:6px;background:var(--border);border-radius:4px;margin-top:9px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--accent)}
-.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.chip{padding:9px 18px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-weight:700}
-.chip.on{background:var(--accent);color:#0b141c;border-color:var(--accent)}
-html[data-theme="light"] .chip.on{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:13px;background:var(--card);border:1px solid var(--border);font-weight:800}
-.btn.primary{background:var(--accent);color:#0b141c;border-color:var(--accent)}
+button:active{transform:scale(.97)}
+#app{display:none;flex-direction:column;height:100dvh}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:calc(10px + env(safe-area-inset-top)) 14px 22px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px}
+#logo{font-size:26px;font-weight:900}#logo span{color:var(--accent)}
+.srcBadge{font-size:12px;font-weight:800;color:var(--accent);border:1px solid var(--border);background:var(--card);padding:6px 11px;border-radius:999px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catbar{position:sticky;top:calc(-10px - env(safe-area-inset-top));z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;margin:0 -14px;padding-inline:14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);scrollbar-width:none}
+.catbar::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-weight:800;font-size:14px}
+.cat.on{background:var(--accent);color:#08131b;border-color:var(--accent)}
+html[data-theme="light"] .cat.on{color:#fff}
+#hero{position:relative;border-radius:20px;overflow:hidden;margin:8px 0 6px;border:1px solid var(--border);aspect-ratio:16/10;background:#000}
+#hero .art{position:absolute;inset:0}#hero .art svg,#hero .art img{width:100%;height:100%;object-fit:cover;display:block}
+#hero .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 4%,rgba(0,0,0,.35) 45%,transparent 72%)}
+#hero .hbody{position:absolute;inset-inline:0;bottom:0;padding:16px;color:#fff}
+#hero .htag{font-size:12px;font-weight:800;color:var(--accent);margin-bottom:4px}
+#hero h2{font-size:30px;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#hero p{font-size:13.5px;line-height:1.65;color:#e6eef4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 12px}
+.acts{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:13px;background:var(--card);border:1px solid var(--border);font-weight:800;font-size:15px}
+.btn.primary{background:var(--accent);color:#08131b;border-color:var(--accent)}
 html[data-theme="light"] .btn.primary{color:#fff}
-input,select,textarea{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:13px 16px;width:100%}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--focus)}
-label{display:block;color:var(--muted);font-weight:700;margin:16px 0 7px;font-size:.9em}
-.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:16px 0}
-#hero{border-radius:22px;padding:42px;position:relative;overflow:hidden;margin-bottom:8px;border:1px solid var(--border)}
-#hero h2{font-size:2.4em;margin-bottom:8px;position:relative}
-#hero p{max-width:640px;color:#e8f1f6;position:relative;line-height:1.8}
-#hero .acts{margin-top:22px;display:flex;gap:12px;position:relative}
-.screen{display:none}.screen.on{display:block;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-#login{position:fixed;inset:0;background:linear-gradient(150deg,var(--bg),var(--bg2));z-index:50;display:flex;align-items:center;justify-content:center;overflow-y:auto}
-#loginBox{width:min(920px,94vw);padding:36px}
-.loginGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-#qr{width:190px;height:190px;background:#fff;border-radius:14px;padding:12px;margin:12px auto;display:block}
-.code{font-size:2em;font-weight:900;letter-spacing:.18em;text-align:center;color:var(--accent);direction:ltr}
-.profiles{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
-.profile{width:130px;padding:20px 10px;background:var(--card);border:1px solid var(--border);text-align:center;font-weight:800}
-.avatar{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.7em;font-weight:900;color:#fff}
-#detail{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 94%,transparent);z-index:40;overflow-y:auto;padding:44px 60px;display:none}
+#hero .btn{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+#hero .btn.primary{background:var(--accent);color:#08131b}
+.rowHead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}
+.rowTitle{font-size:19px;font-weight:900}
+.viewAll{color:var(--accent);font-weight:800;font-size:13.5px;padding:6px 4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}main{padding-inline:26px}.catbar{margin-inline:-26px;padding-inline:26px}#hero{aspect-ratio:21/9}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(7,1fr)}}
+.card{text-align:start;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;padding:0;width:100%}
+.poster{position:relative;aspect-ratio:2/3;background:#0a0f16;overflow:hidden}
+.poster svg,.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:7px;inset-inline-start:7px;z-index:2;background:rgba(0,0,0,.62);color:#fff;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:800;backdrop-filter:blur(4px)}
+.rate{position:absolute;bottom:7px;inset-inline-end:7px;z-index:2;background:rgba(0,0,0,.62);color:#ffd76a;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:900}
+.meta{padding:8px 9px 10px}
+.meta .t{font-weight:800;font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.meta .m{color:var(--muted);font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:5px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent)}
+#tabbar{flex:0 0 auto;display:flex;background:color-mix(in srgb,var(--bg2) 96%,transparent);border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:30}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:12px;color:var(--muted);font-size:11.5px;font-weight:800}
+.tab .ic{font-size:21px;line-height:1}
+.tab.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+h1{font-size:24px;margin:6px 2px 4px}.sub{color:var(--muted);font-size:14px;line-height:1.7;margin:0 2px 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 15px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-weight:800;font-size:13.5px}
+.chip.on{background:var(--accent);color:#08131b;border-color:var(--accent)}
+input,select,textarea{font:inherit;font-size:16px;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:13px 15px;width:100%}
+input:focus{outline:2px solid var(--accent)}
+label{display:block;color:var(--muted);font-weight:800;margin:15px 0 7px;font-size:13.5px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin:14px 0}
+.empty{color:var(--muted);padding:36px 16px;text-align:center;line-height:1.8}
+.epgRow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:15px;padding:11px 13px;margin-bottom:10px;width:100%;text-align:start}
+.chlogo{width:62px;height:62px;border-radius:12px;flex:0 0 62px;overflow:hidden;position:relative;background:#0a0f16}
+.chlogo svg,.chlogo img{width:100%;height:100%;object-fit:cover;display:block}
+.chnum{font-weight:900;color:var(--accent);font-size:13px}
+#login{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));display:flex;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+#loginBox{margin:auto;width:min(480px,100%);text-align:center}
+#loginBox .panel{text-align:start}
+#qr{width:176px;height:176px;background:#fff;border-radius:16px;padding:10px;margin:12px auto 8px;display:block}
+.code{font-size:30px;font-weight:900;letter-spacing:.16em;color:var(--accent);direction:ltr}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:4px;gap:4px;margin:14px 0}
+.seg button{flex:1;padding:10px 4px;border-radius:10px;font-weight:800;color:var(--muted);font-size:14px}
+.seg button.on{background:var(--accent);color:#08131b}
+.profiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.profile{width:calc(25% - 8px);min-width:72px;padding:14px 4px;background:var(--card);border:1px solid var(--border);border-radius:15px;font-weight:800;font-size:13px}
+.avatar{width:46px;height:46px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff}
+#detail{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;display:none;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #detail.on{display:block}
-.detGrid{display:grid;grid-template-columns:280px 1fr;gap:36px;max-width:1250px;margin:auto}
-.detPoster{height:400px;border-radius:18px;position:relative;display:flex;align-items:flex-end;padding:20px}
+.detHero{position:relative;aspect-ratio:16/10;background:#000}
+.detHero svg,.detHero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.detHero .shade{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,transparent 55%)}
+.backBtn{position:absolute;top:calc(12px + env(safe-area-inset-top));inset-inline-start:14px;z-index:3;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:20px;backdrop-filter:blur(6px)}
+.detBody{padding:0 16px}
+.detBody h1{font-size:27px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:11px 2px;border-bottom:1px solid var(--border);font-size:14.5px}
+.kv b{color:var(--accent);text-align:end}
+.actRow{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}
+.actRow .btn{flex:1;padding:13px 8px;font-size:14px;white-space:nowrap}
+.blurSpoiler{filter:blur(7px)}
 #player{position:fixed;inset:0;background:#000;z-index:60;display:none}
 #player.on{display:block}
-#stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#fff;text-align:center;padding:40px}
-#stage .st{font-size:2.6em;font-weight:900;text-shadow:0 4px 24px rgba(0,0,0,.7)}
-#hud{position:absolute;inset-inline:0;bottom:0;padding:26px 44px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
-#seek{height:8px;background:rgba(255,255,255,.25);border-radius:5px;overflow:hidden;margin-bottom:16px}
-#seek i{display:block;height:100%;background:var(--accent);width:0}
-.hudBtns{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.hbtn{padding:11px 20px;border-radius:11px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;border:1px solid rgba(255,255,255,.25)}
-.hbtn:focus{outline:3px solid var(--focus);transform:scale(1.06)}
-#skipBtn{position:absolute;bottom:150px;inset-inline-end:44px;background:rgba(0,0,0,.72);color:#fff;border:2px solid #fff;padding:14px 30px;border-radius:12px;font-weight:900;display:none}
-#skipBtn:focus{outline:3px solid var(--focus)}
-#nextBox{position:absolute;bottom:150px;inset-inline-start:44px;background:rgba(0,0,0,.8);color:#fff;border-radius:16px;padding:20px 24px;display:none;max-width:420px}
-#toast{position:fixed;bottom:34px;inset-inline-start:50%;transform:translateX(50%);background:var(--card);color:var(--text);border:1px solid var(--accent);padding:14px 28px;border-radius:13px;z-index:90;display:none;font-weight:800;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-.themeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.themeCard{border:2px solid var(--border);border-radius:16px;padding:14px;text-align:start;background:var(--card)}
+#video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#stage{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#fff;text-align:center;padding:30px}
+#stage svg{position:absolute;inset:0;width:100%;height:100%}
+#stage .st{position:relative;font-size:30px;font-weight:900;text-shadow:0 4px 24px rgba(0,0,0,.8)}
+#stage .ss{position:relative;color:#dbe7ef;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#tapLayer{position:absolute;inset:0;z-index:2}
+#hudTop{position:absolute;inset-inline:0;top:0;z-index:3;display:flex;align-items:center;gap:12px;
+ padding:calc(12px + env(safe-area-inset-top)) 16px 26px;color:#fff;
+ background:linear-gradient(rgba(0,0,0,.72),transparent);transition:opacity .35s}
+#hudTitle{flex:1;text-align:center;font-weight:900;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibtn{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:24px;
+ display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);flex:0 0 44px}
+#hud{position:absolute;inset-inline:0;bottom:0;padding:26px 16px calc(14px + env(safe-area-inset-bottom));
+ background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;z-index:3;transition:opacity .35s}
+#player.hudHidden #hud,#player.hudHidden #hudTop{opacity:0;pointer-events:none}
+#seekRow{display:flex;align-items:center;gap:11px;direction:ltr}
+#seekRow span{font-size:12.5px;font-weight:800;color:#dbe7ef;min-width:44px;text-align:center}
+#seek{flex:1;height:6px;background:rgba(255,255,255,.28);border-radius:5px;overflow:hidden;cursor:pointer}
+#hudMenu{position:absolute;z-index:5;bottom:calc(118px + env(safe-area-inset-bottom));inset-inline-end:16px;
+ background:rgba(12,20,30,.94);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:10px;
+ display:none;min-width:190px;color:#fff;backdrop-filter:blur(10px)}
+#hudMenu button{display:flex;width:100%;justify-content:space-between;padding:11px 12px;border-radius:10px;font-weight:800;font-size:14px;color:#fff}
+#hudMenu button.on{color:var(--accent)}
+#seekFill{display:block;height:100%;background:var(--accent);width:0}
+.hudBtns{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-top:14px;direction:ltr}
+.hbtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;
+ display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.hbtn svg{width:20px;height:20px;fill:#fff}
+.hbtn.main{width:54px;height:54px;background:var(--accent)}
+.hbtn.main svg{width:26px;height:26px;fill:#08131b}
+.hbtn.on{outline:2px solid var(--accent)}
+#skipBtn{position:absolute;bottom:calc(150px + env(safe-area-inset-bottom));inset-inline-end:16px;z-index:4;background:rgba(0,0,0,.75);color:#fff;border:2px solid #fff;padding:13px 26px;border-radius:12px;font-weight:900;display:none}
+#nextBox{position:absolute;bottom:calc(150px + env(safe-area-inset-bottom));inset-inline-start:16px;z-index:4;background:rgba(0,0,0,.85);color:#fff;border-radius:16px;padding:18px;display:none;max-width:calc(100vw - 32px)}
+#toast{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));inset-inline:16px;margin:auto;width:max-content;max-width:92vw;background:var(--card);color:var(--text);border:1px solid var(--accent);padding:13px 22px;border-radius:13px;z-index:90;display:none;font-weight:800;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.themeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.themeCard{border:2px solid var(--border);border-radius:16px;padding:13px;text-align:start;background:var(--card);font-weight:800;font-size:14px}
 .themeCard.on{border-color:var(--accent)}
-.swatches{display:flex;gap:6px;margin-bottom:10px}
-.swatches i{flex:1;height:44px;border-radius:9px;display:block}
-.epgRow{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:11px;width:100%;text-align:start}
-.chnum{font-weight:900;color:var(--accent);min-width:56px;font-size:1.1em}
-.blurSpoiler{filter:blur(9px)}
-.kv{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px solid var(--border)}
-.kv b{color:var(--accent)}
-.empty{color:var(--muted);padding:34px;text-align:center;font-size:1.05em}
-.switchRow{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 2px;border-bottom:1px solid var(--border)}
-.tgl{min-width:96px;padding:9px 16px;border-radius:999px;background:var(--bg2);border:1px solid var(--border);font-weight:800;color:var(--muted)}
-.tgl.on{background:var(--accent);color:#0b141c}
-html[data-theme="light"] .tgl.on{color:#fff}
-@media(max-width:900px){#side{width:84px;flex-basis:84px}.navbtn span.lbl,#sideFoot,#logo{display:none}main{padding:20px}.loginGrid,.detGrid{grid-template-columns:1fr}}
-
-/* ===== iPhone touch layout ===== */
-*{-webkit-tap-highlight-color:transparent}
-body{height:100dvh}
-#app{height:100dvh}
-input,select,textarea{font-size:16px}
-@media(max-width:700px){
- :root{--radius:14px}
- #app{flex-direction:column}
- main{order:1;padding:calc(14px + env(safe-area-inset-top)) 16px 24px}
- #side{order:2;width:100%;flex:0 0 auto;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom));
-   border-inline-end:none;border-top:1px solid var(--border);background:var(--bg2)}
- #side #logo,#sideFoot{display:none}
- #nav{display:flex;flex:1;gap:2px;overflow-x:auto;scrollbar-width:none}
- #nav::-webkit-scrollbar{display:none}
- .navbtn{flex:1 0 auto;flex-direction:column;gap:3px;padding:8px 6px;font-size:.68em;text-align:center;min-width:58px}
- .navbtn .ic{font-size:1.5em;width:auto}
- .navbtn span.lbl{display:block}
- h1{font-size:1.45em}
- #hero{padding:24px 18px;border-radius:18px}
- #hero h2{font-size:1.7em}
- .row{gap:12px}
- .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
- .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
- .chips::-webkit-scrollbar{display:none}
- .chip{flex:0 0 auto;padding:8px 15px}
- #loginBox{padding:calc(22px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom))}
- #detail{padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
- .detPoster{height:300px}
- #hud{padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
- #skipBtn{bottom:170px;inset-inline-end:16px;padding:12px 22px}
- #nextBox{bottom:170px;inset-inline-start:16px;max-width:calc(100vw - 32px)}
- #stage .st{font-size:1.9em}
- .themeGrid{grid-template-columns:1fr 1fr;gap:12px}
- .profile{width:calc(50% - 8px)}
- .switchRow{gap:10px}
- #toast{bottom:calc(96px + env(safe-area-inset-bottom));width:max-content;max-width:92vw;text-align:center}
-}
+.themeCard small{display:block;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.5}
+.swatches{display:flex;gap:5px;margin-bottom:10px}.swatches i{flex:1;height:38px;border-radius:8px;display:block}
+.switchRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 2px;border-bottom:1px solid var(--border);font-size:15px}
+.switchRow small{display:block;color:var(--muted);margin-top:3px;line-height:1.55}
+.tgl{min-width:82px;padding:9px 14px;border-radius:999px;background:var(--bg2);border:1px solid var(--border);font-weight:800;color:var(--muted)}
+.tgl.on{background:var(--accent);color:#08131b}
+.spin{width:34px;height:34px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;margin:26px auto;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:#ff9a9a;line-height:1.8;font-weight:700}
 </style>
 </head>
 <body>
-<div id="login">
-  <div id="loginBox">
-    <div id="logo" style="font-size:2.4em">مشغّ<span>لي</span></div>
-    <p class="sub">مشغّلك الخاص لاشتراكك المرخّص على آيفونك. اختر طريقة الدخول الأسهل:</p>
-    <div class="loginGrid">
-      <div class="panel" style="margin:0;text-align:center">
-        <h3>إقران سريع بالجوال</h3>
-        <canvas id="qr" width="190" height="190"></canvas>
-        <div class="code" id="pairCode">----</div>
-        <p class="sub" style="margin:10px 0">أدخل رمز التفعيل في تطبيق المزوّد أو امسحه من جهاز آخر</p>
-        <button class="btn primary foc" id="pairBtn">تم الإقران — دخول</button>
-      </div>
-      <div class="panel" style="margin:0">
-        <h3>إدخال يدوي لبيانات الاشتراك المرخّص</h3>
-        <label>رابط الخادم أو قائمة M3U</label>
-        <input id="inServer" class="foc" placeholder="https://provider.example" dir="ltr">
-        <label>اسم المستخدم</label>
-        <input id="inUser" class="foc" dir="ltr">
-        <label>كلمة المرور (لا تُحفظ ولا تُرسل لأي جهة)</label>
-        <input id="inPass" class="foc" type="password" dir="ltr">
-        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
-          <button class="btn primary foc" id="manualBtn">دخول</button>
-          <button class="btn foc" id="demoBtn">تجربة الكتالوج التجريبي</button>
-        </div>
-      </div>
-    </div>
-    <h3 style="margin-top:26px">من يشاهد؟</h3>
-    <div class="profiles" id="profiles"></div>
-  </div>
-</div>
+<div id="login"><div id="loginBox">
+ <div id="logo" style="font-size:44px">مشغّ<span>لي</span></div>
+ <p class="sub" style="text-align:center;margin-bottom:18px">سجّل دخولك ببيانات اشتراك Xtream</p>
+ <div class="panel" style="margin:0">
+  <label style="margin-top:0">رابط الخادم</label>
+  <input id="inServer" placeholder="http://provider.example:8080" dir="ltr" autocomplete="off" autocapitalize="off">
+  <label>اسم المستخدم</label>
+  <input id="inUser" dir="ltr" autocomplete="off" autocapitalize="off">
+  <label>كلمة المرور</label>
+  <input id="inPass" type="password" dir="ltr" autocomplete="off">
+  <button class="btn primary" id="xtreamBtn" style="width:100%;margin-top:20px;padding:15px">تسجيل الدخول</button>
+  <p class="sub" style="margin:14px 0 0;font-size:12.5px;text-align:center">بياناتك تُحفظ على جهازك فقط، ولا تُرسل إلا لخادم مزوّدك.</p>
+ </div>
+ <div id="loginMsg"></div>
+ <button id="demoBtn" style="margin-top:18px;color:var(--muted);font-weight:700;font-size:13.5px;text-decoration:underline">تجربة الواجهة بدون اشتراك</button>
+</div></div>
 
-<div id="app" style="display:none">
-  <aside id="side">
-    <div id="logo">مشغّ<span>لي</span></div>
-    <nav id="nav"></nav>
-    <div id="sideFoot">مشغّلي على آيفونك — اشتراكك المرخّص فقط.</div>
-  </aside>
-  <main id="main">
-    <section class="screen" id="scr-home"></section>
-    <section class="screen" id="scr-browse"></section>
-    <section class="screen" id="scr-search"></section>
-    <section class="screen" id="scr-live"></section>
-    <section class="screen" id="scr-library"></section>
-    <section class="screen" id="scr-settings"></section>
-  </main>
+<div id="app">
+ <main id="main">
+  <div class="topbar"><div id="logo">مشغّ<span>لي</span></div><div class="srcBadge" id="srcBadge">مشغّلي</div></div>
+  <section class="screen" id="scr-home"></section>
+  <section class="screen" id="scr-browse"></section>
+  <section class="screen" id="scr-search"></section>
+  <section class="screen" id="scr-live"></section>
+  <section class="screen" id="scr-library"></section>
+  <section class="screen" id="scr-settings"></section>
+ </main>
+ <nav id="tabbar"></nav>
 </div>
 
 <div id="detail"></div>
-
 <div id="player">
-  <div id="stage"></div>
-  <button id="skipBtn" class="foc"></button>
-  <div id="nextBox"></div>
-  <div id="hud">
-    <div id="hudTitle" style="font-weight:900;font-size:1.15em;margin-bottom:10px"></div>
-    <div id="seek"><i id="seekFill"></i></div>
-    <div class="hudBtns" id="hudBtns"></div>
-  </div>
+ <video id="video" playsinline></video>
+ <div id="stage"></div>
+ <div id="tapLayer"></div>
+ <button id="skipBtn"></button>
+ <div id="nextBox"></div>
+ <div id="hudTop"><button class="ibtn" id="hudBack" aria-label="رجوع">›</button>
+  <div id="hudTitle"></div><div style="width:44px"></div></div>
+ <div id="hud">
+  <div id="seekRow"><span id="tCur">0:00</span><div id="seek"><i id="seekFill"></i></div><span id="tLeft">-0:00</span></div>
+  <div class="hudBtns" id="hudBtns"></div>
+ </div>
+ <div id="hudMenu"></div>
 </div>
-
 <div id="toast"></div>
 <script>
 "use strict";
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("mshghali_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("mshghali_"+k,JSON.stringify(v))}catch(e){}}};
-let S=Object.assign({theme:"calm",autoTheme:false,font:20,poster:190,density:"rows",profile:"محمد",remember:true,
- skipIntro:true,skipRecap:true,skipCredits:false,autoNext:true,spoiler:true,quality:"تلقائي",speed:1,
- subSize:"متوسط",subColor:"أبيض",subBg:"شفاف",subDelay:0,dualSub:false,kidsPin:"",fav:[],later:[],watched:{},
- progress:{},history:[],reminders:[],downloads:[],playlists:[{name:"اشتراكي الأساسي",server:"",user:""}],activeList:0,
- searchHist:[],ratings:{},lastChannel:null,subDays:23},store.get("state",{}));
+let S=Object.assign({theme:"calm",autoTheme:false,profile:"محمد",skipIntro:true,skipRecap:true,skipCredits:false,
+ autoNext:true,spoiler:true,speed:1,kidsPin:"",fav:[],later:[],watched:{},progress:{},history:[],reminders:[],
+ downloads:[],searchHist:[],ratings:{},lastChannel:null,provider:{mode:"demo",server:"",user:"",pass:"",m3u:""},subInfo:null},store.get("state",{}));
 const save=()=>store.set("state",S);
-if(!store.get("state",null)&&innerWidth<700){S.font=16;S.poster=132;save()}
-function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2600)}
-const CAT=[
-{id:"lupin",ar:"لوبين",en:"Lupin",alias:["لوبيان","lupin"],year:2025,origin:"أجنبي",genre:"غموض",type:"مسلسل",lang:"مترجم",rating:8.1,dur:45,eps:10,hue:222,cast:"سارة النور",desc:"لصّ أنيق يطارد الحقيقة وراء قضية قديمة، في مطاردة ذكية عبر شوارع باريس."},
-{id:"cairo26",ar:"ليالي القاهرة",en:"Cairo Nights",alias:["ليالى القاهره"],year:2026,origin:"مصري",genre:"دراما",type:"مسلسل",lang:"عربي",rating:8.6,dur:42,eps:15,hue:28,cast:"أحمد سامي",desc:"حكايات متشابكة من حيّ شعبي تتغيّر ملامحه مع كل ليلة."},
-{id:"desert26",ar:"رمال النسيان",en:"Sands of Forgetting",alias:[],year:2026,origin:"سعودي وخليجي",genre:"دراما",type:"فيلم",lang:"عربي",rating:8.9,dur:118,eps:1,hue:38,cast:"ريم العتيبي",desc:"رحلة عبر الصحراء بحثًا عن رسالة لم تصل منذ ثلاثين عامًا."},
-{id:"nile25",ar:"على ضفاف النيل",en:"Nile Banks",alias:[],year:2025,origin:"مصري",genre:"رومانسي",type:"فيلم",lang:"عربي",rating:7.9,dur:104,eps:1,hue:190,cast:"منى خليل",desc:"لقاء صدفة على مركب نيلي يقلب خطط بطلين رأسًا على عقب."},
-{id:"galaxy26",ar:"حارس المجرة",en:"Galaxy Warden",alias:[],year:2026,origin:"أجنبي",genre:"أكشن",type:"فيلم",lang:"مترجم",rating:8.3,dur:132,eps:1,hue:258,cast:"James Cole",desc:"حارس أخير لمحطة فضائية يواجه إشارة غامضة من عمق المجرة."},
-{id:"seoul25",ar:"مطر سيول",en:"Seoul Rain",alias:[],year:2025,origin:"كوري",genre:"رومانسي",type:"مسلسل",lang:"مترجم",rating:8.8,dur:60,eps:16,hue:205,cast:"Ji-Woo Han",desc:"مصممة أزياء وعازف بيانو يلتقيان كلما هطل المطر."},
-{id:"istanbul24",ar:"أسرار البوسفور",en:"Bosphorus Secrets",alias:[],year:2024,origin:"تركي",genre:"دراما",type:"مسلسل",lang:"مدبلج",rating:8.0,dur:55,eps:24,hue:172,cast:"Elif Demir",desc:"عائلتان متنافستان وميراث يهدد بإشعال صراع قديم."},
-{id:"mumbai25",ar:"ألوان مومباي",en:"Mumbai Colors",alias:[],year:2025,origin:"هندي",genre:"كوميدي",type:"فيلم",lang:"مترجم",rating:7.7,dur:126,eps:1,hue:330,cast:"Priya Nair",desc:"مهرجان ألوان يتحول إلى مغامرة عائلية مليئة بالمفارقات."},
-{id:"riyadh26",ar:"أفق الرياض",en:"Riyadh Horizon",alias:[],year:2026,origin:"سعودي وخليجي",genre:"وثائقي",type:"فيلم",lang:"عربي",rating:9.1,dur:86,eps:1,hue:160,cast:"وثائقي",desc:"جولة بصرية في تحولات العاصمة من الأمس إلى الغد."},
-{id:"shadow25",ar:"ظل المدينة",en:"City Shadow",alias:[],year:2025,origin:"أجنبي",genre:"أكشن",type:"مسلسل",lang:"مترجم",rating:8.4,dur:50,eps:8,hue:240,cast:"Mark Reed",desc:"محقق متقاعد يعود لقضية واحدة أخيرة لم تُغلق."},
-{id:"comedyeg26",ar:"جيران بالصدفة",en:"Accidental Neighbors",alias:[],year:2026,origin:"مصري",genre:"كوميدي",type:"مسلسل",lang:"عربي",rating:8.2,dur:35,eps:20,hue:95,cast:"كريم فؤاد",desc:"شقة واحدة وجاران لا يتشابهان في أي شيء… إلا المشاكل."},
-{id:"kids25",ar:"مغامرات سحابة",en:"Cloud Adventures",alias:[],year:2025,origin:"عربي",genre:"أطفال وعائلة",type:"مسلسل",lang:"مدبلج",rating:8.7,dur:22,eps:26,hue:200,cast:"رسوم متحركة",desc:"سحابة صغيرة تجوب السماء وتتعلم قيمة الصداقة."},
-{id:"horror24",ar:"بيت آخر الليل",en:"Last Night House",alias:[],year:2024,origin:"أجنبي",genre:"رعب",type:"فيلم",lang:"مترجم",rating:7.4,dur:98,eps:1,hue:275,cast:"Anna Vale",desc:"عائلة تنتقل لبيت جديد، لكن الجدران تخفي أكثر مما تُظهر."},
-{id:"history23",ar:"طريق الحرير",en:"Silk Road",alias:[],year:2023,origin:"عربي",genre:"وثائقي",type:"مسلسل",lang:"عربي",rating:9.0,dur:48,eps:6,hue:45,cast:"وثائقي",desc:"قوافل ومدن وحكايات على أقدم طرق التجارة في العالم."},
-{id:"chef26",ar:"مطبخ النجوم",en:"Star Kitchen",alias:[],year:2026,origin:"تركي",genre:"كوميدي",type:"مسلسل",lang:"مدبلج",rating:7.8,dur:40,eps:12,hue:15,cast:"Mert Kaya",desc:"طاهٍ مشهور يفقد مطعمه فيبدأ من مطبخ حيّ صغير."},
-{id:"detectivek",ar:"المحقق هان",en:"Detective Han",alias:[],year:2026,origin:"كوري",genre:"غموض",type:"مسلسل",lang:"مترجم",rating:8.9,dur:58,eps:12,hue:215,cast:"Min-Jun Seo",desc:"محقق لا ينام حتى تكتمل الصورة، وقضايا لا ترحم."},
-{id:"sea25",ar:"بحر جدة",en:"Jeddah Sea",alias:[],year:2025,origin:"سعودي وخليجي",genre:"دراما",type:"مسلسل",lang:"عربي",rating:8.5,dur:44,eps:10,hue:185,cast:"سارة النور",desc:"صياد شاب وحلم مقهى على الكورنيش بين أمواج التغيير."},
-{id:"classic99",ar:"زمن جميل",en:"Beautiful Era",alias:[],year:1999,origin:"مصري",genre:"دراما",type:"فيلم",lang:"عربي",rating:9.3,dur:140,eps:1,hue:50,cast:"جيل الرواد",desc:"كلاسيكية خالدة عن الحب والطموح في زمن آخر."},
-{id:"spacekids",ar:"روّاد صغار",en:"Little Astronauts",alias:[],year:2026,origin:"أجنبي",genre:"أطفال وعائلة",type:"فيلم",lang:"مدبلج",rating:8.0,dur:92,eps:1,hue:230,cast:"رسوم متحركة",desc:"أربعة أصدقاء يبنون صاروخًا من الخردة… ويطير فعلًا!"},
-{id:"thrillerin",ar:"إشارة أخيرة",en:"Final Signal",alias:[],year:2026,origin:"هندي",genre:"غموض",type:"فيلم",lang:"مترجم",rating:8.1,dur:121,eps:1,hue:265,cast:"Arjun Rao",desc:"مهندس اتصالات يلتقط إشارة لا ينبغي أن توجد."},
-{id:"gulfcomedy",ar:"ديوانية أبو فهد",en:"Abu Fahad Diwaniya",alias:[],year:2025,origin:"سعودي وخليجي",genre:"كوميدي",type:"مسلسل",lang:"عربي",rating:8.4,dur:30,eps:18,hue:120,cast:"فهد المطيري",desc:"ديوانية أسبوعية ومواقف لا تنتهي من الضحك."},
-{id:"warfilm",ar:"خط النار",en:"Line of Fire",alias:[],year:2024,origin:"أجنبي",genre:"أكشن",type:"فيلم",lang:"مترجم",rating:7.9,dur:115,eps:1,hue:5,cast:"Chris Nolan Jr",desc:"فرقة إنقاذ في مهمة مستحيلة خلف خطوط الخطر."},
-{id:"loveeg24",ar:"قلب على النيل",en:"Heart on the Nile",alias:[],year:2024,origin:"مصري",genre:"رومانسي",type:"مسلسل",lang:"عربي",rating:7.6,dur:40,eps:15,hue:345,cast:"منى خليل",desc:"قصة حب تولد بين ضفتين وعالمين مختلفين."},
-{id:"docsea",ar:"أعماق البحر الأحمر",en:"Red Sea Depths",alias:[],year:2025,origin:"عربي",genre:"وثائقي",type:"فيلم",lang:"عربي",rating:9.2,dur:78,eps:1,hue:195,cast:"وثائقي",desc:"شعاب مرجانية وحياة بحرية لم تُصوَّر من قبل."}
-];
-const CHANNELS=[
-{n:101,name:"أخبار اليوم",cat:"أخبار",now:"نشرة الظهيرة",next:"حوار خاص",hue:210},
-{n:102,name:"رياضة بلس",cat:"رياضة",now:"استوديو المباراة",next:"ملخص الجولة",hue:140},
-{n:103,name:"سينما عربية",cat:"أفلام",now:"ليالي القاهرة",next:"زمن جميل",hue:30},
-{n:104,name:"سينما عالمية",cat:"أفلام",now:"حارس المجرة",next:"ظل المدينة",hue:260},
-{n:105,name:"دراما",cat:"مسلسلات",now:"لوبين — الحلقة 3",next:"مطر سيول",hue:225},
-{n:106,name:"أطفال",cat:"أطفال",now:"مغامرات سحابة",next:"روّاد صغار",hue:200},
-{n:107,name:"وثائقية",cat:"وثائقي",now:"أعماق البحر الأحمر",next:"طريق الحرير",hue:185},
-{n:108,name:"طبخ وسفر",cat:"منوعات",now:"مطبخ النجوم",next:"جولة الأسواق",hue:18}];
-const byId=id=>CAT.find(c=>c.id===id);
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2800)}
 const norm=s=>(s||"").toLowerCase().replace(/[\u064B-\u0652]/g,"").replace(/[إأآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").trim();
-function matches(c,q){q=norm(q);if(!q)return true;const hay=[c.ar,c.en,c.cast,c.genre,c.origin,...(c.alias||[])].map(norm);return hay.some(h=>h.includes(q))}
-const THEMES=[
-{id:"calm",name:"الهادئ الكحلي",desc:"الافتراضي — كحلي عميق ولمسة نعناعية",sw:["#0d1622","#18293c","#5fd4b8","#7fb6d9"]},
-{id:"oled",name:"الليلي الأسود OLED",desc:"أسود نقي يوفّر الطاقة ويُبرز الصور",sw:["#000000","#141418","#e8e8ec","#8e8e99"]},
-{id:"light",name:"الفاتح النهاري",desc:"مشرق ومريح في الإضاءة العالية",sw:["#f2f5f7","#ffffff","#0e8a6d","#2a6f9e"]},
-{id:"gold",name:"السينمائي الذهبي",desc:"أجواء قاعة سينما كلاسيكية",sw:["#171208","#2b2213","#e3b959","#b98a3e"]},
-{id:"mint",name:"النعناعي",desc:"أخضر هادئ منعش",sw:["#0a1f1a","#14362c","#4fe0ae","#37b8a5"]},
-{id:"purple",name:"البنفسجي العميق",desc:"ليلي فاخر بلمسة بنفسجية",sw:["#150f26","#261c44","#b18cff","#7c5cd6"]}];
-function applyTheme(){
- let t=S.theme;
- if(S.autoTheme){const h=new Date().getHours();t=(h>=7&&h<18)?"light":(h>=23||h<5)?"oled":"calm"}
- document.documentElement.dataset.theme=t;
- document.documentElement.style.setProperty("--fs",S.font+"px");
- document.documentElement.style.setProperty("--pw",S.poster+"px");
+const DEMO=[
+{id:"lupin",ar:"لوبين",en:"Lupin",alias:["لوبيان","lupin"],year:2025,origin:"أجنبي",genre:"غموض",type:"مسلسل",lang:"مترجم",rating:8.1,dur:45,eps:10,hue:222,scene:"city",cast:"سارة النور",desc:"لصّ أنيق يطارد الحقيقة وراء قضية قديمة، في مطاردة ذكية عبر شوارع باريس."},
+{id:"cairo26",ar:"ليالي القاهرة",en:"Cairo Nights",alias:["ليالى القاهره"],year:2026,origin:"مصري",genre:"دراما",type:"مسلسل",lang:"عربي",rating:8.6,dur:42,eps:15,hue:28,scene:"city",cast:"أحمد سامي",desc:"حكايات متشابكة من حيّ شعبي تتغيّر ملامحه مع كل ليلة."},
+{id:"desert26",ar:"رمال النسيان",en:"Sands of Forgetting",year:2026,origin:"سعودي وخليجي",genre:"دراما",type:"فيلم",lang:"عربي",rating:8.9,dur:118,eps:1,hue:38,scene:"desert",cast:"ريم العتيبي",desc:"رحلة عبر الصحراء بحثًا عن رسالة لم تصل منذ ثلاثين عامًا."},
+{id:"nile25",ar:"على ضفاف النيل",en:"Nile Banks",year:2025,origin:"مصري",genre:"رومانسي",type:"فيلم",lang:"عربي",rating:7.9,dur:104,eps:1,hue:190,scene:"sea",cast:"منى خليل",desc:"لقاء صدفة على مركب نيلي يقلب خطط بطلين رأسًا على عقب."},
+{id:"galaxy26",ar:"حارس المجرة",en:"Galaxy Warden",year:2026,origin:"أجنبي",genre:"أكشن",type:"فيلم",lang:"مترجم",rating:8.3,dur:132,eps:1,hue:258,scene:"space",cast:"James Cole",desc:"حارس أخير لمحطة فضائية يواجه إشارة غامضة من عمق المجرة."},
+{id:"seoul25",ar:"مطر سيول",en:"Seoul Rain",year:2025,origin:"كوري",genre:"رومانسي",type:"مسلسل",lang:"مترجم",rating:8.8,dur:60,eps:16,hue:205,scene:"rain",cast:"Ji-Woo Han",desc:"مصممة أزياء وعازف بيانو يلتقيان كلما هطل المطر."},
+{id:"istanbul24",ar:"أسرار البوسفور",en:"Bosphorus Secrets",year:2024,origin:"تركي",genre:"دراما",type:"مسلسل",lang:"مدبلج",rating:8.0,dur:55,eps:24,hue:172,scene:"palace",cast:"Elif Demir",desc:"عائلتان متنافستان وميراث يهدد بإشعال صراع قديم."},
+{id:"mumbai25",ar:"ألوان مومباي",en:"Mumbai Colors",year:2025,origin:"هندي",genre:"كوميدي",type:"فيلم",lang:"مترجم",rating:7.7,dur:126,eps:1,hue:330,scene:"festival",cast:"Priya Nair",desc:"مهرجان ألوان يتحول إلى مغامرة عائلية مليئة بالمفارقات."},
+{id:"riyadh26",ar:"أفق الرياض",en:"Riyadh Horizon",year:2026,origin:"سعودي وخليجي",genre:"وثائقي",type:"فيلم",lang:"عربي",rating:9.1,dur:86,eps:1,hue:160,scene:"city",cast:"وثائقي",desc:"جولة بصرية في تحولات العاصمة من الأمس إلى الغد."},
+{id:"shadow25",ar:"ظل المدينة",en:"City Shadow",year:2025,origin:"أجنبي",genre:"أكشن",type:"مسلسل",lang:"مترجم",rating:8.4,dur:50,eps:8,hue:240,scene:"chase",cast:"Mark Reed",desc:"محقق متقاعد يعود لقضية واحدة أخيرة لم تُغلق."},
+{id:"comedyeg26",ar:"جيران بالصدفة",en:"Accidental Neighbors",year:2026,origin:"مصري",genre:"كوميدي",type:"مسلسل",lang:"عربي",rating:8.2,dur:35,eps:20,hue:95,scene:"home",cast:"كريم فؤاد",desc:"شقة واحدة وجاران لا يتشابهان في أي شيء… إلا المشاكل."},
+{id:"kids25",ar:"مغامرات سحابة",en:"Cloud Adventures",year:2025,origin:"عربي",genre:"أطفال وعائلة",type:"مسلسل",lang:"مدبلج",rating:8.7,dur:22,eps:26,hue:200,scene:"cloud",cast:"رسوم متحركة",desc:"سحابة صغيرة تجوب السماء وتتعلم قيمة الصداقة."},
+{id:"horror24",ar:"بيت آخر الليل",en:"Last Night House",year:2024,origin:"أجنبي",genre:"رعب",type:"فيلم",lang:"مترجم",rating:7.4,dur:98,eps:1,hue:275,scene:"horror",cast:"Anna Vale",desc:"عائلة تنتقل لبيت جديد، لكن الجدران تخفي أكثر مما تُظهر."},
+{id:"history23",ar:"طريق الحرير",en:"Silk Road",year:2023,origin:"عربي",genre:"وثائقي",type:"مسلسل",lang:"عربي",rating:9.0,dur:48,eps:6,hue:45,scene:"desert",cast:"وثائقي",desc:"قوافل ومدن وحكايات على أقدم طرق التجارة في العالم."},
+{id:"chef26",ar:"مطبخ النجوم",en:"Star Kitchen",year:2026,origin:"تركي",genre:"كوميدي",type:"مسلسل",lang:"مدبلج",rating:7.8,dur:40,eps:12,hue:15,scene:"kitchen",cast:"Mert Kaya",desc:"طاهٍ مشهور يفقد مطعمه فيبدأ من مطبخ حيّ صغير."},
+{id:"detectivek",ar:"المحقق هان",en:"Detective Han",year:2026,origin:"كوري",genre:"غموض",type:"مسلسل",lang:"مترجم",rating:8.9,dur:58,eps:12,hue:215,scene:"rain",cast:"Min-Jun Seo",desc:"محقق لا ينام حتى تكتمل الصورة، وقضايا لا ترحم."},
+{id:"sea25",ar:"بحر جدة",en:"Jeddah Sea",year:2025,origin:"سعودي وخليجي",genre:"دراما",type:"مسلسل",lang:"عربي",rating:8.5,dur:44,eps:10,hue:185,scene:"sea",cast:"سارة النور",desc:"صياد شاب وحلم مقهى على الكورنيش بين أمواج التغيير."},
+{id:"classic99",ar:"زمن جميل",en:"Beautiful Era",year:1999,origin:"مصري",genre:"دراما",type:"فيلم",lang:"عربي",rating:9.3,dur:140,eps:1,hue:50,scene:"palace",cast:"جيل الرواد",desc:"كلاسيكية خالدة عن الحب والطموح في زمن آخر."},
+{id:"spacekids",ar:"روّاد صغار",en:"Little Astronauts",year:2026,origin:"أجنبي",genre:"أطفال وعائلة",type:"فيلم",lang:"مدبلج",rating:8.0,dur:92,eps:1,hue:230,scene:"space",cast:"رسوم متحركة",desc:"أربعة أصدقاء يبنون صاروخًا من الخردة… ويطير فعلًا!"},
+{id:"thrillerin",ar:"إشارة أخيرة",en:"Final Signal",year:2026,origin:"هندي",genre:"غموض",type:"فيلم",lang:"مترجم",rating:8.1,dur:121,eps:1,hue:265,scene:"signal",cast:"Arjun Rao",desc:"مهندس اتصالات يلتقط إشارة لا ينبغي أن توجد."},
+{id:"gulfcomedy",ar:"ديوانية أبو فهد",en:"Abu Fahad Diwaniya",year:2025,origin:"سعودي وخليجي",genre:"كوميدي",type:"مسلسل",lang:"عربي",rating:8.4,dur:30,eps:18,hue:120,scene:"home",cast:"فهد المطيري",desc:"ديوانية أسبوعية ومواقف لا تنتهي من الضحك."},
+{id:"warfilm",ar:"خط النار",en:"Line of Fire",year:2024,origin:"أجنبي",genre:"أكشن",type:"فيلم",lang:"مترجم",rating:7.9,dur:115,eps:1,hue:5,scene:"chase",cast:"Chris Cole",desc:"فرقة إنقاذ في مهمة مستحيلة خلف خطوط الخطر."},
+{id:"loveeg24",ar:"قلب على النيل",en:"Heart on the Nile",year:2024,origin:"مصري",genre:"رومانسي",type:"مسلسل",lang:"عربي",rating:7.6,dur:40,eps:15,hue:345,scene:"sea",cast:"منى خليل",desc:"قصة حب تولد بين ضفتين وعالمين مختلفين."},
+{id:"docsea",ar:"أعماق البحر الأحمر",en:"Red Sea Depths",year:2025,origin:"عربي",genre:"وثائقي",type:"فيلم",lang:"عربي",rating:9.2,dur:78,eps:1,hue:195,scene:"underwater",cast:"وثائقي",desc:"شعاب مرجانية وحياة بحرية لم تُصوَّر من قبل."}];
+const DEMO_CH=[
+{id:"ch101",ar:"أخبار اليوم",en:"News Today",type:"قناة",genre:"أخبار",origin:"عربي",year:2026,rating:8.4,hue:210,scene:"city",now:"نشرة الظهيرة",next:"حوار خاص"},
+{id:"ch102",ar:"رياضة بلس",en:"Sports Plus",type:"قناة",genre:"رياضة",origin:"عربي",year:2026,rating:8.8,hue:140,scene:"stadium",now:"استوديو المباراة",next:"ملخص الجولة"},
+{id:"ch103",ar:"سينما عربية",en:"Arabic Cinema",type:"قناة",genre:"أفلام",origin:"مصري",year:2026,rating:8.6,hue:30,scene:"palace",now:"ليالي القاهرة",next:"زمن جميل"},
+{id:"ch104",ar:"سينما عالمية",en:"World Cinema",type:"قناة",genre:"أفلام",origin:"أجنبي",year:2026,rating:8.5,hue:260,scene:"space",now:"حارس المجرة",next:"ظل المدينة"},
+{id:"ch105",ar:"دراما",en:"Drama",type:"قناة",genre:"مسلسلات",origin:"عربي",year:2026,rating:8.7,hue:225,scene:"city",now:"لوبين — الحلقة 3",next:"مطر سيول"},
+{id:"ch106",ar:"أطفال",en:"Kids",type:"قناة",genre:"أطفال",origin:"عربي",year:2026,rating:8.9,hue:200,scene:"cloud",now:"مغامرات سحابة",next:"روّاد صغار"},
+{id:"ch107",ar:"وثائقية",en:"Documentary",type:"قناة",genre:"وثائقي",origin:"عربي",year:2026,rating:9.0,hue:185,scene:"underwater",now:"أعماق البحر الأحمر",next:"طريق الحرير"},
+{id:"ch108",ar:"طبخ وسفر",en:"Food & Travel",type:"قناة",genre:"منوعات",origin:"تركي",year:2026,rating:8.2,hue:18,scene:"kitchen",now:"مطبخ النجوم",next:"جولة الأسواق"}];
+let CAT=DEMO.slice(),CHANNELS=DEMO_CH.slice(),REMOTE=false,REMOTE_CATS=[];
+const byId=id=>CAT.find(c=>c.id===id)||CHANNELS.find(c=>c.id===id);
+function seedRand(seed){let x=0;for(const ch of String(seed))x=(x*31+ch.charCodeAt(0))>>>0;return()=>{x=(x*1103515245+12345)>>>0;return x/4294967296}}
+function sceneSVG(c,wide){
+ const W=wide?800:400,H=wide?500:600,h=c.hue??210,r=seedRand(c.id||c.ar);
+ const sky=`<defs><linearGradient id="g${h}${wide?'w':''}" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="hsl(${h},62%,${wide?30:36}%)"/><stop offset=".55" stop-color="hsl(${(h+35)%360},58%,20%)"/>
+  <stop offset="1" stop-color="hsl(${(h+60)%360},55%,9%)"/></linearGradient>
+  <radialGradient id="s${h}${wide?'w':''}"><stop offset="0" stop-color="hsla(${(h+40)%360},95%,82%,.95)"/><stop offset="1" stop-color="hsla(${(h+40)%360},95%,82%,0)"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#g${h}${wide?'w':''})"/>
+  <circle cx="${W*.78}" cy="${H*.2}" r="${H*.34}" fill="url(#s${h}${wide?'w':''})"/>
+  <circle cx="${W*.78}" cy="${H*.2}" r="${H*.075}" fill="hsl(${(h+40)%360},90%,86%)"/>`;
+ const stars=Array.from({length:36},()=>`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*H*.55).toFixed(0)}" r="${(r()*1.8+.6).toFixed(1)}" fill="#fff" opacity="${(.35+r()*.6).toFixed(2)}"/>`).join("");
+ const sil="rgba(4,10,18,.88)",sil2="rgba(4,10,18,.62)";
+ const buildings=(base,hh)=>{let s="",x=-10;while(x<W){const bw=34+r()*70,bh=hh*(.45+r()*.75);
+   s+=`<rect x="${x.toFixed(0)}" y="${(base-bh).toFixed(0)}" width="${bw.toFixed(0)}" height="${bh.toFixed(0)}" fill="${sil}"/>`;
+   for(let wy=base-bh+14;wy<base-12;wy+=20)for(let wx=x+8;wx<x+bw-8;wx+=16)
+     if(r()>.45)s+=`<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="7" height="10" fill="hsl(45,95%,72%)" opacity="${(.5+r()*.5).toFixed(2)}"/>`;
+   x+=bw+6}return s};
+ const figure=(x,y,s,col)=>`<g fill="${col||sil}"><circle cx="${x}" cy="${y}" r="${13*s}"/><path d="M${x-16*s} ${y+92*s} Q${x-14*s} ${y+22*s} ${x} ${y+16*s} Q${x+14*s} ${y+22*s} ${x+16*s} ${y+92*s}Z"/></g>`;
+ let body="";
+ switch(c.scene){
+ case "desert":body=`${stars}<path d="M0 ${H*.62} Q${W*.3} ${H*.44} ${W*.62} ${H*.6} T${W} ${H*.55} V${H} H0Z" fill="hsl(38,62%,34%)"/>
+  <path d="M0 ${H*.78} Q${W*.38} ${H*.6} ${W*.72} ${H*.76} T${W} ${H*.72} V${H} H0Z" fill="hsl(32,58%,22%)"/>
+  <g stroke="${sil}" stroke-width="5" fill="none"><path d="M${W*.2} ${H*.74} q6-70-4-104"/><path d="M${W*.2} ${H*.63} q-44-26-70-8M${W*.2} ${H*.63} q40-34 74-18M${W*.2} ${H*.63} q4-44-22-62"/></g>
+  ${figure(W*.56,H*.66,1.15)}<ellipse cx="${W*.56}" cy="${H*.86}" rx="${W*.16}" ry="10" fill="rgba(0,0,0,.35)"/>`;break;
+ case "sea":body=`${stars}<rect y="${H*.52}" width="${W}" height="${H*.48}" fill="hsl(198,68%,22%)"/>
+  ${Array.from({length:7},(_,i)=>`<path d="M0 ${H*(.58+i*.06)} Q${W*.25} ${H*(.55+i*.06)} ${W*.5} ${H*(.58+i*.06)} T${W} ${H*(.58+i*.06)}" stroke="hsla(190,90%,80%,.55)" stroke-width="4" fill="none"/>`).join("")}
+  <path d="M${W*.3} ${H*.62} L${W*.7} ${H*.62} L${W*.62} ${H*.72} H${W*.38}Z" fill="${sil}"/>
+  <path d="M${W*.5} ${H*.62} V${H*.3} L${W*.68} ${H*.6}Z" fill="rgba(255,255,255,.92)"/><path d="M${W*.47} ${H*.62} V${H*.36} L${W*.34} ${H*.6}Z" fill="rgba(255,255,255,.7)"/>
+  <circle cx="${W*.78}" cy="${H*.2}" r="${H*.05}" fill="#fff" opacity=".25"/>`;break;
+ case "underwater":body=`<rect width="${W}" height="${H}" fill="hsl(200,75%,16%)"/>
+  ${Array.from({length:5},(_,i)=>`<path d="M${W*(.12+i*.2)} 0 L${W*(.02+i*.2)} ${H} L${W*(.2+i*.2)} ${H} L${W*(.3+i*.2)} 0Z" fill="hsla(190,95%,80%,.10)"/>`).join("")}
+  ${Array.from({length:9},(_,i)=>{const x=W*(.12+r()*.76),y=H*(.25+r()*.5),s=.7+r();
+    return `<g fill="hsl(${20+r()*40},90%,62%)" opacity=".95"><ellipse cx="${x}" cy="${y}" rx="${26*s}" ry="${11*s}"/><path d="M${x+24*s} ${y} L${x+42*s} ${y-12*s} V${y+12*s}Z"/><circle cx="${x-14*s}" cy="${y-2}" r="${3*s}" fill="#06202e"/></g>`}).join("")}
+  <path d="M0 ${H} V${H*.86} Q${W*.2} ${H*.76} ${W*.42} ${H*.87} T${W} ${H*.82} V${H}Z" fill="hsl(190,60%,10%)"/>
+  ${Array.from({length:12},()=>`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*H).toFixed(0)}" r="${(2+r()*5).toFixed(1)}" fill="none" stroke="hsla(195,100%,88%,.7)" stroke-width="2"/>`).join("")}`;break;
+ case "space":body=`${stars}<circle cx="${W*.72}" cy="${H*.66}" r="${H*.3}" fill="hsl(${(h+70)%360},55%,30%)"/>
+  <ellipse cx="${W*.72}" cy="${H*.66}" rx="${H*.46}" ry="${H*.11}" fill="none" stroke="hsla(${(h+90)%360},85%,78%,.85)" stroke-width="9" transform="rotate(-14 ${W*.72} ${H*.66})"/>
+  <g transform="translate(${W*.3} ${H*.42}) rotate(24)"><path d="M0-78 Q34-30 30 44 L-30 44 Q-34-30 0-78Z" fill="#e8eef4"/>
+  <circle cx="0" cy="-18" r="15" fill="hsl(205,80%,55%)"/><path d="M-30 44 L-58 86 L-16 66Z M30 44 L58 86 L16 66Z" fill="hsl(8,78%,55%)"/>
+  <path d="M-14 48 Q0 108 14 48Z" fill="hsl(38,98%,60%)"/></g>${figure(W*.16,H*.72,.9,"rgba(240,246,252,.92)")}`;break;
+ case "palace":body=`${stars}<rect x="${W*.14}" y="${H*.42}" width="${W*.72}" height="${H*.4}" fill="${sil}"/>
+  <path d="M${W*.5} ${H*.16} Q${W*.72} ${H*.34} ${W*.68} ${H*.44} H${W*.32} Q${W*.28} ${H*.34} ${W*.5} ${H*.16}Z" fill="${sil}"/>
+  <rect x="${W*.06}" y="${H*.3}" width="${W*.09}" height="${H*.52}" fill="${sil}"/><rect x="${W*.85}" y="${H*.3}" width="${W*.09}" height="${H*.52}" fill="${sil}"/>
+  <path d="M${W*.105} ${H*.2} L${W*.16} ${H*.3} H${W*.05}Z M${W*.895} ${H*.2} L${W*.95} ${H*.3} H${W*.84}Z" fill="${sil}"/>
+  ${Array.from({length:6},(_,i)=>`<path d="M${W*(.24+i*.1)} ${H*.82} v-${H*.16} a${W*.028} ${H*.045} 0 0 1 ${W*.056} 0 v${H*.16}Z" fill="hsl(45,95%,70%)" opacity=".92"/>`).join("")}
+  <rect y="${H*.82}" width="${W}" height="${H*.18}" fill="${sil}"/>`;break;
+ case "rain":body=`${buildings(H*.86,H*.52)}<rect y="${H*.86}" width="${W}" height="${H*.14}" fill="${sil}"/>
+  ${Array.from({length:70},()=>{const x=r()*W,y=r()*H*.8;return `<line x1="${x}" y1="${y}" x2="${x-9}" y2="${y+30}" stroke="hsla(205,95%,85%,.55)" stroke-width="2.4"/>`}).join("")}
+  <path d="M${W*.3} ${H*.6} Q${W*.5} ${H*.42} ${W*.7} ${H*.6} Q${W*.6} ${H*.55} ${W*.5} ${H*.6} Q${W*.4} ${H*.55} ${W*.3} ${H*.6}Z" fill="hsl(348,72%,48%)"/>
+  <line x1="${W*.5}" y1="${H*.55}" x2="${W*.5}" y2="${H*.78}" stroke="#fff" stroke-width="5"/>${figure(W*.5,H*.66,1.05)}`;break;
+ case "chase":body=`${buildings(H*.8,H*.58)}<path d="M0 ${H} L${W*.42} ${H*.8} H${W*.6} L${W} ${H}Z" fill="${sil}"/>
+  ${Array.from({length:5},(_,i)=>`<rect x="${W*(.485+i*.008)}" y="${H*(.83+i*.035)}" width="${W*.03}" height="${H*.018}" fill="hsl(48,98%,68%)"/>`).join("")}
+  <g transform="translate(${W*.5} ${H*.7})"><rect x="-105" y="-30" width="210" height="52" rx="20" fill="hsl(210,70%,42%)"/>
+  <path d="M-62-30 Q-38-66 8-66 H48 Q82-64 96-30Z" fill="hsl(210,65%,30%)"/>
+  <circle cx="-62" cy="26" r="24" fill="#0a0f16"/><circle cx="66" cy="26" r="24" fill="#0a0f16"/>
+  <circle cx="-62" cy="26" r="10" fill="#c9d6e2"/><circle cx="66" cy="26" r="10" fill="#c9d6e2"/>
+  <circle cx="-102" cy="-4" r="9" fill="#ffe9a8"/><circle cx="102" cy="-4" r="9" fill="#ff7a6b"/></g>
+  ${Array.from({length:8},(_,i)=>`<line x1="${W*.06}" y1="${H*(.3+i*.06)}" x2="${W*.3}" y2="${H*(.3+i*.06)}" stroke="hsla(0,0%,100%,.5)" stroke-width="4" stroke-linecap="round"/>`).join("")}`;break;
+ case "horror":body=`${stars}<circle cx="${W*.24}" cy="${H*.2}" r="${H*.09}" fill="#e9edf2"/>
+  <rect x="${W*.24}" y="${H*.44}" width="${W*.52}" height="${H*.42}" fill="${sil}"/>
+  <path d="M${W*.18} ${H*.46} L${W*.5} ${H*.26} L${W*.82} ${H*.46}Z" fill="${sil}"/>
+  <rect x="${W*.62}" y="${H*.3}" width="${W*.07}" height="${H*.16}" fill="${sil}"/>
+  <rect x="${W*.34}" y="${H*.56}" width="${W*.1}" height="${H*.12}" fill="hsl(45,95%,66%)"/><rect x="${W*.58}" y="${H*.56}" width="${W*.1}" height="${H*.12}" fill="rgba(255,255,255,.16)"/>
+  <rect x="${W*.46}" y="${H*.66}" width="${W*.09}" height="${H*.2}" fill="#000"/>
+  <g stroke="${sil}" stroke-width="7" fill="none"><path d="M${W*.1} ${H*.9} V${H*.5} M${W*.1} ${H*.62} L${W*.02} ${H*.5} M${W*.1} ${H*.58} L${W*.2} ${H*.46} M${W*.9} ${H*.9} V${H*.54} M${W*.9} ${H*.66} L${W*.8} ${H*.54}"/></g>
+  <ellipse cx="${W*.5}" cy="${H*.92}" rx="${W*.55}" ry="${H*.07}" fill="rgba(220,230,240,.16)"/>`;break;
+ case "cloud":body=`<rect width="${W}" height="${H}" fill="hsl(202,78%,62%)"/>
+  <circle cx="${W*.8}" cy="${H*.16}" r="${H*.07}" fill="hsl(48,100%,72%)"/>
+  ${[[.24,.3,1],[.68,.44,.8],[.36,.62,1.25],[.82,.72,.65]].map(([x,y,s])=>`<g fill="#fff" opacity=".96">
+   <ellipse cx="${W*x}" cy="${H*y}" rx="${74*s}" ry="${34*s}"/><ellipse cx="${W*x-42*s}" cy="${H*y+8*s}" rx="${48*s}" ry="${26*s}"/>
+   <ellipse cx="${W*x+44*s}" cy="${H*y+8*s}" rx="${52*s}" ry="${28*s}"/></g>`).join("")}
+  <path d="M${W*.12} ${H*.86} Q${W*.5} ${H*.68} ${W*.88} ${H*.86}" stroke="hsl(348,85%,62%)" stroke-width="13" fill="none"/>
+  <path d="M${W*.12} ${H*.9} Q${W*.5} ${H*.73} ${W*.88} ${H*.9}" stroke="hsl(42,100%,62%)" stroke-width="13" fill="none"/>
+  <g fill="${sil}"><circle cx="${W*.36}" cy="${H*.6}" r="7"/><circle cx="${W*.43}" cy="${H*.6}" r="7"/>
+  <path d="M${W*.365} ${H*.635} Q${W*.395} ${H*.66} ${W*.425} ${H*.635}" stroke="${sil}" stroke-width="5" fill="none"/></g>`;break;
+ case "festival":body=`${buildings(H*.88,H*.42)}
+  ${Array.from({length:90},()=>`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*H*.72).toFixed(0)}" r="${(4+r()*13).toFixed(1)}" fill="hsl(${Math.floor(r()*360)},90%,64%)" opacity=".88"/>`).join("")}
+  ${figure(W*.36,H*.62,1.25)}${figure(W*.62,H*.66,1.1)}
+  <rect y="${H*.88}" width="${W}" height="${H*.12}" fill="${sil}"/>`;break;
+ case "kitchen":body=`<rect width="${W}" height="${H}" fill="hsl(24,52%,20%)"/>
+  <rect x="${W*.08}" y="${H*.16}" width="${W*.84}" height="${H*.1}" rx="12" fill="hsl(28,45%,32%)"/>
+  ${Array.from({length:5},(_,i)=>`<circle cx="${W*(.2+i*.15)}" cy="${H*.36}" r="${H*.035}" fill="hsl(210,25%,72%)"/><rect x="${W*(.2+i*.15)-3}" y="${H*.26}" width="6" height="${H*.07}" fill="#9fb2c2"/>`).join("")}
+  <ellipse cx="${W*.5}" cy="${H*.68}" rx="${W*.3}" ry="${H*.075}" fill="#eef3f7"/>
+  <path d="M${W*.28} ${H*.68} a${W*.22} ${H*.17} 0 0 1 ${W*.44} 0Z" fill="hsl(210,30%,78%)"/>
+  <circle cx="${W*.5}" cy="${H*.5}" r="13" fill="hsl(45,90%,58%)"/>
+  ${Array.from({length:3},(_,i)=>`<path d="M${W*(.42+i*.08)} ${H*.44} q-16-34 4-58 q18-24 2-50" stroke="rgba(255,255,255,.65)" stroke-width="7" fill="none" stroke-linecap="round"/>`).join("")}
+  <rect y="${H*.76}" width="${W}" height="${H*.24}" fill="${sil}"/>`;break;
+ case "home":body=`${stars}<rect x="${W*.16}" y="${H*.4}" width="${W*.68}" height="${H*.44}" fill="hsl(32,42%,30%)"/>
+  <path d="M${W*.1} ${H*.42} L${W*.5} ${H*.2} L${W*.9} ${H*.42}Z" fill="${sil}"/>
+  <rect x="${W*.28}" y="${H*.54}" width="${W*.16}" height="${H*.15}" fill="hsl(46,96%,70%)"/>
+  <rect x="${W*.58}" y="${H*.54}" width="${W*.16}" height="${H*.15}" fill="hsl(46,96%,70%)"/>
+  <rect x="${W*.45}" y="${H*.64}" width="${W*.1}" height="${H*.2}" fill="${sil}"/>
+  <g stroke="${sil}" stroke-width="6"><path d="M${W*.08} ${H*.86} V${H*.58}"/><path d="M${W*.08} ${H*.62} q-34-8-42-34M${W*.08} ${H*.62} q30-16 30-44M${W*.08} ${H*.62} q36 2 48-24"/></g>
+  <rect y="${H*.84}" width="${W}" height="${H*.16}" fill="${sil}"/>`;break;
+ case "stadium":body=`${stars}<ellipse cx="${W*.5}" cy="${H*.72}" rx="${W*.58}" ry="${H*.3}" fill="hsl(138,55%,26%)"/>
+  <ellipse cx="${W*.5}" cy="${H*.72}" rx="${W*.34}" ry="${H*.17}" fill="none" stroke="#fff" stroke-width="6" opacity=".85"/>
+  <line x1="${W*.5}" y1="${H*.46}" x2="${W*.5}" y2="${H*.98}" stroke="#fff" stroke-width="6" opacity=".85"/>
+  <path d="M0 ${H*.42} Q${W*.5} ${H*.2} ${W} ${H*.42} L${W} ${H*.52} Q${W*.5} ${H*.32} 0 ${H*.52}Z" fill="${sil2}"/>
+  ${Array.from({length:60},()=>`<circle cx="${(r()*W).toFixed(0)}" cy="${(H*.34+r()*H*.14).toFixed(0)}" r="4" fill="hsl(${Math.floor(r()*360)},80%,72%)"/>`).join("")}
+  <circle cx="${W*.56}" cy="${H*.7}" r="30" fill="#fff"/><path d="M${W*.56} ${H*.7} l-24-16 10 28-24 8 28 10 8 24 8-24 28-10-24-8 10-28Z" fill="#16232e"/>`;break;
+ case "signal":body=`${stars}${buildings(H*.9,H*.4)}
+  <g stroke="hsl(190,95%,72%)" fill="none" stroke-width="9" stroke-linecap="round">
+  <path d="M${W*.34} ${H*.34} a${H*.2} ${H*.2} 0 0 1 ${W*.32} 0"/><path d="M${W*.4} ${H*.42} a${H*.13} ${H*.13} 0 0 1 ${W*.2} 0"/></g>
+  <circle cx="${W*.5}" cy="${H*.5}" r="16" fill="hsl(190,95%,78%)"/>
+  <path d="M${W*.5} ${H*.5} L${W*.34} ${H*.9} H${W*.66}Z" fill="none" stroke="${sil}" stroke-width="12"/>
+  <line x1="${W*.4}" y1="${H*.72}" x2="${W*.6}" y2="${H*.72}" stroke="${sil}" stroke-width="9"/>
+  <rect y="${H*.9}" width="${W}" height="${H*.1}" fill="${sil}"/>`;break;
+ default:body=`${stars}${buildings(H*.84,H*.55)}<rect y="${H*.84}" width="${W}" height="${H*.16}" fill="${sil}"/>
+  ${figure(W*.5,H*.6,1.35)}`;
+ }
+ const title=wide?"":`<rect y="${H*.74}" width="${W}" height="${H*.26}" fill="url(#fade${h})"/>
+  <defs><linearGradient id="fade${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.88)"/></linearGradient></defs>
+  <text x="${W/2}" y="${H*.9}" text-anchor="middle" font-family="Tahoma,Arial" font-size="${c.ar.length>14?34:42}" font-weight="900" fill="#fff">${esc(c.ar)}</text>
+  <text x="${W/2}" y="${H*.955}" text-anchor="middle" font-family="Arial" font-size="21" letter-spacing="3" fill="rgba(255,255,255,.78)">${esc((c.en||"").toUpperCase())}</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sky}${body}${title}</svg>`;
 }
-function posterHTML(c,cls){const h=c.hue;
- return `<div class="${cls||"poster"}" style="background:linear-gradient(155deg,hsl(${h},55%,34%),hsl(${(h+45)%360},60%,16%) 70%)">
- <div class="big">${c.ar[0]}</div>
- <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.35"><circle cx="82%" cy="18%" r="46" fill="hsla(${h},80%,75%,.5)"/><path d="M0 78% Q 30% 58% 55% 74% T 100% 66% V100% H0Z" fill="rgba(0,0,0,.45)"/></svg>
- <span class="badge">${c.year} · ${c.origin}</span><div class="pt">${c.ar}</div></div>`}
-function cardHTML(c){const p=S.progress[c.id];
- return `<button class="card foc" data-open="${c.id}">${posterHTML(c)}
- <div class="meta"><div class="t">${c.ar}</div><div class="en">${c.en}</div>
- <div class="m">${c.type} · ${c.genre} · ${c.lang} · ★ ${c.rating}</div>
- ${p?`<div class="prog"><i style="width:${Math.round(p*100)}%"></i></div>`:""}</div></button>`}
-function rowHTML(title,items){if(!items.length)return"";
- const inner=S.density==="grid"?`<div class="grid">${items.map(cardHTML).join("")}</div>`:`<div class="row">${items.map(cardHTML).join("")}</div>`;
- return `<div class="rowTitle">${title}</div>${inner}`}
-const NAV=[["home","⌂","الرئيسية"],["browse","▦","التصنيفات"],["search","⌕","البحث"],["live","▶","القنوات المباشرة"],["library","♥","مكتبتي"],["settings","⚙","الإعدادات"]];
-let curScreen="home";
-function renderNav(){$("#nav").innerHTML=NAV.map(n=>`<button class="navbtn foc ${curScreen===n[0]?"active":""}" data-nav="${n[0]}"><span class="ic">${n[1]}</span><span class="lbl">${n[2]}</span></button>`).join("")}
-function show(name,push=true){curScreen=name;$$(".screen").forEach(s=>s.classList.remove("on"));$("#scr-"+name).classList.add("on");
- renderNav();({home:renderHome,browse:renderBrowse,search:renderSearch,live:renderLive,library:renderLibrary,settings:renderSettings})[name]();
- $("#main").scrollTop=0;if(push)history.pushState({scr:name},"");
- const f=$("#scr-"+name+" .foc");if(f)setTimeout(()=>f.focus(),60)}
+function artHTML(c,wide){
+ if(c.cover)return `<img src="${esc(c.cover)}" alt="" loading="lazy" onerror="this.outerHTML=window.__fallbackArt('${c.id}',${wide?1:0})">`;
+ return sceneSVG(c,wide);
+}
+window.__fallbackArt=(id,wide)=>{const c=byId(id);return c?sceneSVG({...c,cover:""},!!wide):""};
+function cardHTML(c){
+ const p=S.progress[c.id];
+ return `<button class="card" data-open="${esc(c.id)}"><div class="poster">${artHTML(c)}
+  <span class="badge">${esc(c.year||c.genre||"")}</span>
+  ${c.rating?`<span class="rate">★ ${c.rating}</span>`:""}</div>
+  <div class="meta"><div class="t">${esc(c.ar)}</div>
+  <div class="m">${esc(c.type)} · ${esc(c.genre||"")} ${c.lang?"· "+esc(c.lang):""}</div>
+  ${p?`<div class="prog"><i style="width:${Math.round(p*100)}%"></i></div>`:""}</div></button>`;
+}
+function rowHTML(title,items,catKey){
+ if(!items.length)return"";
+ const shown=items.slice(0,12);
+ return `<div class="rowHead"><div class="rowTitle">${esc(title)}</div>
+  ${catKey?`<button class="viewAll" data-cat="${esc(catKey)}">عرض الكل ‹</button>`:""}</div>
+  <div class="grid">${shown.map(cardHTML).join("")}</div>`;
+}
+const THEMES=[
+{id:"calm",name:"الهادئ الكحلي",desc:"الافتراضي — كحلي عميق ولمسة نعناعية",sw:["#0b1420","#16283d","#5fd4b8","#7fb6d9"]},
+{id:"oled",name:"الليلي الأسود OLED",desc:"أسود نقي يُبرز الصور",sw:["#000","#15151a","#e8e8ec","#8e8e99"]},
+{id:"light",name:"الفاتح النهاري",desc:"مشرق ومريح في الإضاءة العالية",sw:["#eef3f6","#fff","#0e8a6d","#2a6f9e"]},
+{id:"gold",name:"السينمائي الذهبي",desc:"أجواء قاعة سينما كلاسيكية",sw:["#150f07","#2b2213","#e3b959","#b98a3e"]},
+{id:"mint",name:"النعناعي",desc:"أخضر هادئ منعش",sw:["#081c16","#13352a","#4fe0ae","#37b8a5"]},
+{id:"purple",name:"البنفسجي العميق",desc:"ليلي فاخر بلمسة بنفسجية",sw:["#120c22","#251b42","#b18cff","#7c5cd6"]}];
+function applyTheme(){let t=S.theme;
+ if(S.autoTheme){const h=new Date().getHours();t=(h>=7&&h<18)?"light":(h>=23||h<5)?"oled":"calm"}
+ document.documentElement.dataset.theme=t}
+const CATS=["الكل","أفلام","مسلسلات","قنوات مباشرة","مصري","أجنبي","سعودي وخليجي","تركي","كوري","هندي","إنتاج 2026","إنتاج 2025","أكشن","دراما","كوميدي","أطفال"];
+let activeCat="الكل",curScreen="home";
+function inCat(c,cat){
+ if(cat==="الكل")return true;
+ if(cat==="أفلام")return c.type==="فيلم";
+ if(cat==="مسلسلات")return c.type==="مسلسل";
+ if(cat==="قنوات مباشرة")return c.type==="قناة";
+ if(cat==="إنتاج 2026")return c.year===2026;
+ if(cat==="إنتاج 2025")return c.year===2025;
+ if(cat==="أطفال")return /أطفال/.test(c.genre||"")||/أطفال/.test(c.cat||"");
+ return c.origin===cat||c.genre===cat||c.cat===cat;
+}
 const visible=()=>CAT.filter(c=>!S.watched[c.id]);
-function renderHome(){const v=visible();const hero=v[0]||CAT[0];
+function matches(c,q){q=norm(q);if(!q)return true;
+ return [c.ar,c.en,c.cast,c.genre,c.origin,c.cat,...(c.alias||[])].map(norm).some(h=>h&&h.includes(q))}
+const TABS=[["home","⌂","الرئيسية"],["search","⌕","بحث"],["live","▶","قنوات"],["library","♥","مكتبتي"],["settings","⚙","الإعدادات"]];
+function renderTabs(){$("#tabbar").innerHTML=TABS.map(t=>
+ `<button class="tab ${curScreen===t[0]?"on":""}" data-tab="${t[0]}"><span class="ic">${t[1]}</span><span>${t[2]}</span></button>`).join("");
+ $$("#tabbar [data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab))}
+function show(name,push=true){curScreen=name;
+ $$(".screen").forEach(s=>s.style.display="none");
+ $("#scr-"+name).style.display="block";renderTabs();
+ ({home:renderHome,browse:renderBrowse,search:()=>renderSearch(),live:renderLive,library:renderLibrary,settings:renderSettings})[name]();
+ $("#main").scrollTop=0;if(push)history.pushState({scr:name},"")}
+function bindCards(root){
+ root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
+ root.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>{const c=byId(b.dataset.play);if(c)openPlayer(c,1)});
+ root.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;show("browse")});
+}
+function renderHome(){
+ const v=visible(),hero=v.find(c=>c.type!=="قناة")||v[0]||CAT[0];
  const cont=Object.keys(S.progress).map(byId).filter(Boolean);
+ let body="";
+ if(activeCat==="قنوات مباشرة"){
+  body=CHANNELS.length?`<div class="rowHead"><div class="rowTitle">قنوات مباشرة</div></div>${CHANNELS.slice(0,60).map(chRow).join("")}`
+   :`<div class="empty">لا قنوات بعد — اربط اشتراكك من الإعدادات</div>`;
+ }else if(activeCat!=="الكل"){
+  const items=v.filter(c=>inCat(c,activeCat));
+  body=items.length?`<div class="rowHead"><div class="rowTitle">${esc(activeCat)}</div>
+    <button class="viewAll" data-cat="${esc(activeCat)}">عرض الكل ‹</button></div>
+    <div class="grid">${items.slice(0,24).map(cardHTML).join("")}</div>`
+   :`<div class="empty">لا محتوى في «${esc(activeCat)}» بعد</div>`;
+ }else{
+  body=(cont.length?rowHTML("أكمل المشاهدة",cont):"")
+   +rowHTML("إنتاج 2026",v.filter(c=>c.year===2026),"إنتاج 2026")
+   +rowHTML("إنتاج 2025",v.filter(c=>c.year===2025),"إنتاج 2025")
+   +rowHTML("مصري",v.filter(c=>c.origin==="مصري"),"مصري")
+   +rowHTML("أجنبي",v.filter(c=>c.origin==="أجنبي"),"أجنبي")
+   +rowHTML("سعودي وخليجي",v.filter(c=>c.origin==="سعودي وخليجي"),"سعودي وخليجي")
+   +rowHTML("مسلسلات",v.filter(c=>c.type==="مسلسل"),"مسلسلات")
+   +rowHTML("أفلام",v.filter(c=>c.type==="فيلم"),"أفلام")
+   +(REMOTE&&REMOTE_CATS.length?REMOTE_CATS.slice(0,8).map(rc=>
+      rowHTML(rc.name,v.filter(c=>c.cat===rc.name),rc.name)).join(""):"")
+   +rowHTML("الأعلى تقييمًا",[...v].sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,12));
+ }
  $("#scr-home").innerHTML=`
- <div id="hero" style="background:linear-gradient(120deg,hsl(${hero.hue},55%,30%),hsl(${(hero.hue+50)%360},60%,13%))">
-  <div class="sub" style="color:#cfe3ee;margin:0">أهلًا ${S.profile} · اشتراكك فعّال، باقي ${S.subDays} يومًا</div>
-  <h2>${hero.ar}</h2><p>${hero.desc}</p>
-  <div class="acts"><button class="btn primary foc" data-play="${hero.id}">▶ تشغيل</button>
-  <button class="btn foc" data-open="${hero.id}">التفاصيل والمحتوى المشابه</button></div></div>
- ${cont.length?rowHTML("أكمل المشاهدة",cont):""}
- ${rowHTML("إنتاج 2026",v.filter(c=>c.year===2026))}
- ${rowHTML("إنتاج 2025",v.filter(c=>c.year===2025))}
- ${rowHTML("مصري",v.filter(c=>c.origin==="مصري"))}
- ${rowHTML("أجنبي",v.filter(c=>c.origin==="أجنبي"))}
- ${rowHTML("سعودي وخليجي",v.filter(c=>c.origin==="سعودي وخليجي"))}
- ${rowHTML("الأعلى تقييمًا",[...v].sort((a,b)=>b.rating-a.rating).slice(0,10))}
- <p class="sub" style="margin-top:18px">الأعمال المكتملة تختفي من هنا تلقائيًا وتبقى في «مكتبتي ← شاهدتها».</p>`;
- bindCards($("#scr-home"))}
-let F={year:"الكل",origin:"الكل",genre:"الكل",type:"الكل",lang:"الكل",sort:"الأحدث"};
-function chipRow(key,vals){return `<div class="chips">${vals.map(v=>`<button class="chip foc ${F[key]===v?"on":""}" data-f="${key}" data-v="${v}">${v}</button>`).join("")}</div>`}
-function renderBrowse(){let items=CAT.filter(c=>
- (F.year==="الكل"||(F.year==="قبل 2024"?c.year<2024:c.year==F.year))&&
- (F.origin==="الكل"||c.origin===F.origin)&&(F.genre==="الكل"||c.genre===F.genre)&&
- (F.type==="الكل"||c.type===F.type)&&(F.lang==="الكل"||c.lang===F.lang));
- if(F.sort==="الأحدث")items.sort((a,b)=>b.year-a.year);else if(F.sort==="الأعلى تقييمًا")items.sort((a,b)=>b.rating-a.rating);
+  <div class="catbar">${CATS.map(c=>`<button class="cat ${activeCat===c?"on":""}" data-home-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  ${body}
+  <p class="sub" style="margin-top:20px">الأعمال المكتملة تختفي من هنا تلقائيًا وتبقى في «مكتبتي ← شاهدتها».</p>`;
+ $$("#scr-home [data-home-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.homeCat;renderHome();$("#main").scrollTop=0});
+ bindCards($("#scr-home"));bindChannels($("#scr-home"));
+}
+function chRow(ch){
+ return `<button class="epgRow" data-ch="${esc(ch.id)}">
+  <span class="chlogo">${artHTML(ch)}</span>
+  <span style="flex:1;min-width:0"><b>${esc(ch.ar)}</b>
+  <span style="color:var(--muted);font-size:13px"> · ${esc(ch.cat||ch.genre||"")}</span><br>
+  <span style="color:var(--accent);font-size:13.5px">الآن: ${esc(ch.now||"بث مباشر")}</span>
+  ${ch.next?`<span style="color:var(--muted);font-size:13px"> · التالي: ${esc(ch.next)}</span>`:""}</span>
+  <span style="font-size:19px">${S.fav.includes(ch.id)?"♥":"♡"}</span></button>`;
+}
+function bindChannels(root){root.querySelectorAll("[data-ch]").forEach(b=>b.onclick=()=>{
+ const ch=byId(b.dataset.ch);if(!ch)return;S.lastChannel=ch.id;save();openPlayer(ch,1,true)})}
+let F={year:"الكل",origin:"الكل",genre:"الكل",type:"الكل",sort:"الأحدث"};
+function chipRow(key,vals){return `<div class="chips">${vals.map(v=>
+ `<button class="chip ${F[key]===v?"on":""}" data-f="${key}" data-v="${esc(v)}">${esc(v)}</button>`).join("")}</div>`}
+function renderBrowse(){
+ let items=CAT.filter(c=>inCat(c,activeCat)&&
+  (F.year==="الكل"||(F.year==="قبل 2024"?c.year<2024:c.year==F.year))&&
+  (F.origin==="الكل"||c.origin===F.origin)&&(F.genre==="الكل"||c.genre===F.genre)&&
+  (F.type==="الكل"||c.type===F.type));
+ if(F.sort==="الأحدث")items.sort((a,b)=>(b.year||0)-(a.year||0));
+ else if(F.sort==="الأعلى تقييمًا")items.sort((a,b)=>(b.rating||0)-(a.rating||0));
  else items.sort((a,b)=>a.ar.localeCompare(b.ar,"ar"));
- $("#scr-browse").innerHTML=`<h1>التصنيفات</h1><p class="sub">ادمج الفلاتر كما تريد — مثلًا: مصري + 2025 + كوميدي</p>
- <b>سنة الإنتاج</b>${chipRow("year",["الكل","2026","2025","2024","قبل 2024"])}
- <b>الأصل</b>${chipRow("origin",["الكل","مصري","سعودي وخليجي","عربي","أجنبي","تركي","كوري","هندي"])}
- <b>النوع</b>${chipRow("genre",["الكل","أكشن","دراما","كوميدي","غموض","رعب","رومانسي","وثائقي","أطفال وعائلة"])}
- <b>المحتوى واللغة والترتيب</b>${chipRow("type",["الكل","فيلم","مسلسل"])}${chipRow("lang",["الكل","عربي","مترجم","مدبلج"])}${chipRow("sort",["الأحدث","الأعلى تقييمًا","أبجدي"])}
- <div class="rowTitle">${items.length} نتيجة</div>
- ${items.length?`<div class="grid">${items.map(cardHTML).join("")}</div>`:`<div class="empty">لا توجد نتائج مطابقة — جرّب تخفيف الفلاتر</div>`}`;
- $$("#scr-browse [data-f]").forEach(b=>b.onclick=()=>{F[b.dataset.f]=b.dataset.v;renderBrowse();
-   const nb=$(`#scr-browse [data-f="${b.dataset.f}"][data-v="${b.dataset.v}"]`);if(nb)nb.focus()});
- bindCards($("#scr-browse"))}
-function renderSearch(q=""){const res=q?CAT.filter(c=>matches(c,q)):[];
- $("#scr-search").innerHTML=`<h1>البحث</h1><p class="sub">ابحث بالعربي أو الإنجليزي — جرّب «لوبين» أو «لوبيان» أو Lupin</p>
- <input id="q" class="foc" placeholder="اسم الفيلم أو المسلسل أو الممثل…" value="${q.replace(/"/g,"")}">
- ${S.searchHist.length?`<div class="chips">${S.searchHist.slice(0,6).map(h=>`<button class="chip foc" data-h="${h}">${h}</button>`).join("")}<button class="chip foc" id="clrHist">مسح السجل</button></div>`:""}
- <div id="sres">${q?(res.length?`<div class="rowTitle">${res.length} نتيجة</div><div class="grid">${res.map(cardHTML).join("")}</div>`
-   :`<div class="empty">لا توجد نتائج عن «${q}» — تأكد من الاسم أو جرّب صيغة أخرى</div>`):""}</div>`;
- const inp=$("#q");inp.oninput=()=>{const v=inp.value;const r=v?CAT.filter(c=>matches(c,v)):[];
-   $("#sres").innerHTML=v?(r.length?`<div class="rowTitle">${r.length} نتيجة</div><div class="grid">${r.map(cardHTML).join("")}</div>`
-   :`<div class="empty">لا توجد نتائج عن «${v}»</div>`):"";bindCards($("#sres"))};
- inp.onchange=()=>{if(inp.value.trim()){S.searchHist=[inp.value.trim(),...S.searchHist.filter(h=>h!==inp.value.trim())].slice(0,8);save()}};
+ const remoteCats=REMOTE_CATS.length?`<b>تصنيفات اشتراكك</b><div class="chips">
+   ${REMOTE_CATS.map(rc=>`<button class="chip ${activeCat===rc.name?"on":""}" data-rcat="${esc(rc.name)}">${esc(rc.name)}</button>`).join("")}</div>`:"";
+ $("#scr-browse").innerHTML=`<h1>${esc(activeCat==="الكل"?"التصنيفات":activeCat)}</h1>
+  <p class="sub">ادمج الفلاتر كما تريد — مثلًا: مصري + 2025 + كوميدي</p>
+  <div class="catbar" style="position:static;margin:0 -14px">${CATS.map(c=>
+    `<button class="cat ${activeCat===c?"on":""}" data-bcat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+  ${remoteCats}
+  <b>سنة الإنتاج</b>${chipRow("year",["الكل","2026","2025","2024","قبل 2024"])}
+  <b>الأصل</b>${chipRow("origin",["الكل","مصري","سعودي وخليجي","عربي","أجنبي","تركي","كوري","هندي"])}
+  <b>النوع</b>${chipRow("genre",["الكل","أكشن","دراما","كوميدي","غموض","رعب","رومانسي","وثائقي","أطفال وعائلة"])}
+  <b>المحتوى والترتيب</b>${chipRow("type",["الكل","فيلم","مسلسل"])}${chipRow("sort",["الأحدث","الأعلى تقييمًا","أبجدي"])}
+  <div class="rowHead"><div class="rowTitle">${items.length} نتيجة</div></div>
+  ${items.length?`<div class="grid">${items.slice(0,120).map(cardHTML).join("")}</div>
+   ${items.length>120?`<p class="sub" style="margin-top:14px">تظهر أول 120 نتيجة — ضيّق الفلاتر أو ابحث بالاسم</p>`:""}`
+   :`<div class="empty">لا توجد نتائج مطابقة — جرّب تخفيف الفلاتر</div>`}`;
+ $$("#scr-browse [data-f]").forEach(b=>b.onclick=()=>{F[b.dataset.f]=b.dataset.v;renderBrowse()});
+ $$("#scr-browse [data-bcat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.bcat;renderBrowse()});
+ $$("#scr-browse [data-rcat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.rcat;renderBrowse()});
+ bindCards($("#scr-browse"));
+}
+function renderSearch(q=""){
+ const all=[...CAT,...CHANNELS];
+ const res=q?all.filter(c=>matches(c,q)).slice(0,90):[];
+ $("#scr-search").innerHTML=`<h1>البحث</h1>
+  <p class="sub">ابحث بالعربي أو الإنجليزي — جرّب «لوبين» أو «لوبيان» أو Lupin</p>
+  <input id="q" placeholder="اسم الفيلم أو المسلسل أو القناة…" value="${esc(q)}" autocomplete="off">
+  ${S.searchHist.length?`<div class="chips">${S.searchHist.slice(0,6).map(h=>
+    `<button class="chip" data-h="${esc(h)}">${esc(h)}</button>`).join("")}
+    <button class="chip" id="clrHist">مسح السجل</button></div>`:""}
+  <div id="sres">${q?(res.length?`<div class="rowHead"><div class="rowTitle">${res.length} نتيجة</div></div>
+    <div class="grid">${res.filter(c=>c.type!=="قناة").map(cardHTML).join("")}</div>
+    ${res.filter(c=>c.type==="قناة").map(chRow).join("")}`
+   :`<div class="empty">لا توجد نتائج عن «${esc(q)}»</div>`):""}</div>`;
+ const inp=$("#q");
+ inp.oninput=()=>{const v=inp.value.trim();const r=v?all.filter(c=>matches(c,v)).slice(0,90):[];
+  $("#sres").innerHTML=v?(r.length?`<div class="rowHead"><div class="rowTitle">${r.length} نتيجة</div></div>
+   <div class="grid">${r.filter(c=>c.type!=="قناة").map(cardHTML).join("")}</div>
+   ${r.filter(c=>c.type==="قناة").map(chRow).join("")}`
+   :`<div class="empty">لا توجد نتائج عن «${esc(v)}»</div>`):"";
+  bindCards($("#sres"));bindChannels($("#sres"))};
+ inp.onchange=()=>{if(inp.value.trim()){S.searchHist=[inp.value.trim(),
+   ...S.searchHist.filter(h=>h!==inp.value.trim())].slice(0,8);save()}};
  $$("#scr-search [data-h]").forEach(b=>b.onclick=()=>renderSearch(b.dataset.h));
  const ch=$("#clrHist");if(ch)ch.onclick=()=>{S.searchHist=[];save();renderSearch()};
- bindCards($("#scr-search"));setTimeout(()=>inp.focus(),60)}
-function renderLive(){$("#scr-live").innerHTML=`<h1>القنوات المباشرة ودليل البرامج</h1>
- <p class="sub">دليل EPG تجريبي — يُربط بدليل مزوّدك المرخّص عند الربط الفعلي. ${S.lastChannel?`آخر قناة: ${S.lastChannel}`:""}</p>
- ${CHANNELS.map(ch=>`<button class="epgRow foc" data-ch="${ch.n}">
-   <span class="chnum">${ch.n}</span>
-   <span style="width:74px;height:52px;border-radius:10px;flex:0 0 74px;background:linear-gradient(140deg,hsl(${ch.hue},55%,36%),hsl(${ch.hue+40},60%,16%));display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff">${ch.name[0]}</span>
-   <span style="flex:1"><b>${ch.name}</b> <span style="color:var(--muted)">· ${ch.cat}</span><br>
-   <span style="color:var(--accent)">الآن: ${ch.now}</span> <span style="color:var(--muted)">· التالي: ${ch.next}</span>
-   <span class="prog" style="display:block"><i style="width:${30+ch.n%55}%"></i></span></span>
-   <span>${S.fav.includes("ch"+ch.n)?"♥":"♡"}</span></button>`).join("")}
- <p class="sub">اضغط موافق على قناة لفتحها، واضغط مطوّلًا… أو استخدم زر القلب في التفاصيل للمفضلة.</p>`;
- $$("#scr-live [data-ch]").forEach(b=>b.onclick=()=>{const ch=CHANNELS.find(x=>x.n==b.dataset.ch);
-   S.lastChannel=ch.n;if(!S.fav.includes("ch"+ch.n)&&event.shiftKey)S.fav.push("ch"+ch.n);save();
-   openPlayer({ar:ch.name,en:"Live",type:"قناة",eps:1,dur:120,hue:ch.hue,id:"ch"+ch.n},1,true)})}
-function renderLibrary(){const fav=S.fav.map(byId).filter(Boolean),later=S.later.map(byId).filter(Boolean),
- watched=Object.keys(S.watched).map(byId).filter(Boolean),hist=S.history.map(byId).filter(Boolean),
- cont=Object.keys(S.progress).map(byId).filter(Boolean);
- $("#scr-library").innerHTML=`<h1>مكتبتي</h1><p class="sub">كل ما يخص ${S.profile} في مكان واحد</p>
- ${cont.length?rowHTML("أكمل المشاهدة",cont):""}
- ${fav.length?rowHTML("المفضلة",fav):""}
- ${later.length?rowHTML("المشاهدة لاحقًا",later):""}
- ${watched.length?rowHTML("شاهدتها (مخفية من الرئيسية)",watched):""}
- ${hist.length?rowHTML("سجل المشاهدة",[...new Set(hist)].slice(0,12)):""}
- <div class="panel"><h3>التنزيلات</h3><p class="sub" style="margin:8px 0">${S.downloads.length?S.downloads.map(id=>byId(id)?.ar).filter(Boolean).join("، "):"لا تنزيلات بعد — التنزيل يعتمد على حقوق مزوّدك المرخّص."}</p></div>
- <div class="panel"><h3>التنبيهات والتذكير</h3><p class="sub" style="margin:8px 0">${S.reminders.length?S.reminders.join("، "):"لا تذكيرات — فعّل «ذكّرني» من صفحة أي عمل لتصلك تنبيهات الحلقات الجديدة."}</p></div>`;
- bindCards($("#scr-library"))}
-function bindCards(root){root.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
- root.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>openPlayer(byId(b.dataset.play),1))}
-function similar(c){return CAT.filter(x=>x.id!==c.id&&(x.genre===c.genre||x.origin===c.origin))
- .sort((a,b)=>b.rating-a.rating).slice(0,8)}
-function openDetail(id){const c=byId(id);if(!c)return;const d=$("#detail");
- const eps=c.type==="مسلسل"?Array.from({length:Math.min(c.eps,10)},(_,i)=>i+1):[];
- d.innerHTML=`<div class="detGrid"><div>${posterHTML(c,"detPoster")}
-   <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-   <button class="btn foc" data-act="fav">${S.fav.includes(id)?"♥ في المفضلة":"♡ مفضلة"}</button>
-   <button class="btn foc" data-act="later">${S.later.includes(id)?"✓ في قائمتي":"＋ لاحقًا"}</button></div></div>
-  <div><h1>${c.ar}</h1><p class="sub" style="direction:ltr;text-align:end">${c.en} · ${c.year}</p>
-   <p style="line-height:1.9">${c.desc}</p>
-   <div class="kv"><span>النوع</span><b>${c.type} · ${c.genre}</b></div>
-   <div class="kv"><span>الأصل والسنة</span><b>${c.origin} · إنتاج ${c.year}</b></div>
-   <div class="kv"><span>اللغة</span><b>${c.lang}</b></div>
-   <div class="kv"><span>التقييم</span><b>★ ${c.rating} ${S.ratings[id]?"· تقييمك "+S.ratings[id]:""}</b></div>
-   <div class="kv"><span>بطولة</span><b>${c.cast}</b></div>
-   <div style="display:flex;gap:12px;margin:22px 0;flex-wrap:wrap">
-    <button class="btn primary foc" data-act="play">▶ ${S.progress[id]?"أكمل المشاهدة":"تشغيل"}</button>
-    <button class="btn foc" data-act="watched">${S.watched[id]?"إظهار في الرئيسية":"علّمه كمشاهَد"}</button>
-    <button class="btn foc" data-act="remind">🔔 ذكّرني بالجديد</button>
-    <button class="btn foc" data-act="dl">⬇ تنزيل</button>
-    <button class="btn foc" data-act="rate">★ قيّم</button>
-    <button class="btn foc" data-act="close">رجوع</button></div>
-   ${eps.length?`<div class="rowTitle">الحلقات ${S.spoiler?"(منع الحرق مفعّل)":""}</div>
-   <div class="chips">${eps.map(e=>`<button class="chip foc ${S.spoiler&&e>1?"blurSpoiler":""}" data-ep="${e}">الحلقة ${e}</button>`).join("")}</div>`:""}
-  </div></div>
-  <div style="max-width:1250px;margin:10px auto">${rowHTML("محتوى مشابه",similar(c))}</div>`;
- d.classList.add("on");history.pushState({detail:id},"");bindCards(d);
- d.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;
-  if(a==="play")openPlayer(c,1);
-  if(a==="close")closeDetail();
-  if(a==="fav"){S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];save();openDetail(id)}
-  if(a==="later"){S.later=S.later.includes(id)?S.later.filter(x=>x!==id):[...S.later,id];save();openDetail(id)}
-  if(a==="watched"){if(S.watched[id])delete S.watched[id];else{S.watched[id]=1;delete S.progress[id]}save();toast(S.watched[id]?"أُخفي من الرئيسية":"عاد للرئيسية");openDetail(id)}
-  if(a==="remind"){if(!S.reminders.includes(c.ar))S.reminders.push(c.ar);save();toast("سنذكّرك بالحلقات الجديدة من "+c.ar)}
-  if(a==="dl"){if(!S.downloads.includes(id))S.downloads.push(id);save();toast("أُضيف للتنزيلات (حسب حقوق المزوّد)")}
-  if(a==="rate"){S.ratings[id]=((S.ratings[id]||0)%5)+1;save();toast("تقييمك: "+S.ratings[id]+" من 5");openDetail(id)}});
- d.querySelectorAll("[data-ep]").forEach(b=>b.onclick=()=>openPlayer(c,+b.dataset.ep));
- const f=d.querySelector(".btn.primary");if(f)setTimeout(()=>f.focus(),60)}
+ bindCards($("#scr-search"));bindChannels($("#scr-search"));
+}
+function renderLive(){
+ const cats=[...new Set(CHANNELS.map(c=>c.cat||c.genre).filter(Boolean))];
+ $("#scr-live").innerHTML=`<h1>القنوات المباشرة</h1>
+  <p class="sub">${REMOTE?"قنوات اشتراكك المرخّص بتصنيفاتها وصورها":"دليل تجريبي — اربط اشتراكك لتظهر قنواتك الحقيقية"}</p>
+  ${cats.length?`<div class="chips"><button class="chip on" data-lcat="الكل">الكل</button>
+   ${cats.slice(0,30).map(c=>`<button class="chip" data-lcat="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:""}
+  <div id="chList">${CHANNELS.slice(0,150).map(chRow).join("")||`<div class="empty">لا قنوات بعد</div>`}</div>`;
+ $$("#scr-live [data-lcat]").forEach(b=>b.onclick=()=>{
+  $$("#scr-live [data-lcat]").forEach(x=>x.classList.toggle("on",x===b));
+  const list=b.dataset.lcat==="الكل"?CHANNELS:CHANNELS.filter(c=>(c.cat||c.genre)===b.dataset.lcat);
+  $("#chList").innerHTML=list.slice(0,150).map(chRow).join("")||`<div class="empty">لا قنوات في هذا التصنيف</div>`;
+  bindChannels($("#chList"))});
+ bindChannels($("#scr-live"));
+}
+function renderLibrary(){
+ const fav=S.fav.map(byId).filter(Boolean),later=S.later.map(byId).filter(Boolean),
+  watched=Object.keys(S.watched).map(byId).filter(Boolean),
+  hist=[...new Set(S.history)].map(byId).filter(Boolean),
+  cont=Object.keys(S.progress).map(byId).filter(Boolean);
+ $("#scr-library").innerHTML=`<h1>مكتبتي</h1><p class="sub">كل ما يخص ${esc(S.profile)} في مكان واحد</p>
+  ${cont.length?rowHTML("أكمل المشاهدة",cont):""}
+  ${fav.length?rowHTML("المفضلة",fav):""}
+  ${later.length?rowHTML("المشاهدة لاحقًا",later):""}
+  ${watched.length?rowHTML("شاهدتها (مخفية من الرئيسية)",watched):""}
+  ${hist.length?rowHTML("سجل المشاهدة",hist.slice(0,12)):""}
+  ${!cont.length&&!fav.length&&!later.length&&!watched.length?`<div class="empty">مكتبتك فارغة بعد — ابدأ المشاهدة وستظهر أعمالك هنا</div>`:""}
+  <div class="panel"><h3>التنزيلات</h3><p class="sub" style="margin:8px 0">
+   ${S.downloads.length?esc(S.downloads.map(id=>byId(id)?.ar).filter(Boolean).join("، "))
+   :"لا تنزيلات بعد — التنزيل يعتمد على حقوق مزوّدك المرخّص."}</p></div>
+  <div class="panel"><h3>التنبيهات والتذكير</h3><p class="sub" style="margin:8px 0">
+   ${S.reminders.length?esc(S.reminders.join("، ")):"لا تذكيرات — فعّل «ذكّرني» من صفحة أي عمل."}</p></div>`;
+ bindCards($("#scr-library"));
+}
+function similar(c){return CAT.filter(x=>x.id!==c.id&&x.type===c.type&&
+ (x.genre===c.genre||x.origin===c.origin||(c.cat&&x.cat===c.cat)))
+ .sort((a,b)=>(b.rating||0)-(a.rating||0)).slice(0,9)}
+async function openDetail(id){
+ const c=byId(id);if(!c)return;
+ if(c.type==="قناة"){openPlayer(c,1,true);return}
+ const d=$("#detail");
+ let eps=c.episodes||[];
+ if(c.type==="مسلسل"&&!eps.length&&!c.remote)eps=Array.from({length:Math.min(c.eps||10,30)},(_,i)=>({n:i+1,title:"الحلقة "+(i+1)}));
+ const render=()=>{
+  d.innerHTML=`<div class="detHero">${artHTML(c,true)}<div class="shade"></div>
+   <button class="backBtn" data-act="close" aria-label="رجوع">›</button></div>
+  <div class="detBody"><h1>${esc(c.ar)}</h1>
+   <p class="sub" dir="ltr" style="text-align:end">${esc(c.en||"")} ${c.year?"· "+c.year:""}</p>
+   <p style="line-height:1.9">${esc(c.desc||"")}</p>
+   <div class="kv"><span>النوع</span><b>${esc(c.type)} · ${esc(c.genre||c.cat||"")}</b></div>
+   <div class="kv"><span>الأصل والسنة</span><b>${esc(c.origin||"—")} · ${c.year?"إنتاج "+c.year:"—"}</b></div>
+   <div class="kv"><span>اللغة</span><b>${esc(c.lang||"—")}</b></div>
+   <div class="kv"><span>التقييم</span><b>${c.rating?"★ "+c.rating:"—"}${S.ratings[id]?" · تقييمك "+S.ratings[id]:""}</b></div>
+   ${c.cast?`<div class="kv"><span>بطولة</span><b>${esc(c.cast)}</b></div>`:""}
+   <div class="actRow">
+    <button class="btn primary" data-act="play" style="flex:2">▶ ${S.progress[id]?"أكمل المشاهدة":"تشغيل"}</button>
+    <button class="btn" data-act="fav">${S.fav.includes(id)?"♥":"♡"} مفضلة</button>
+    <button class="btn" data-act="later">${S.later.includes(id)?"✓":"＋"} لاحقًا</button></div>
+   <div class="actRow">
+    <button class="btn" data-act="watched">${S.watched[id]?"إظهار في الرئيسية":"علّمه كمشاهَد"}</button>
+    <button class="btn" data-act="remind">🔔 ذكّرني</button>
+    <button class="btn" data-act="dl">⬇ تنزيل</button>
+    <button class="btn" data-act="rate">★ قيّم</button></div>
+   ${c.type==="مسلسل"?`<div class="rowHead"><div class="rowTitle">الحلقات ${S.spoiler?"(منع الحرق مفعّل)":""}</div></div>
+    <div id="epList">${eps.length?`<div class="chips" style="flex-wrap:wrap;overflow:visible">
+     ${eps.map((e,i)=>`<button class="chip ${S.spoiler&&i>0?"blurSpoiler":""}" data-ep="${i}">${esc(e.title||("الحلقة "+(e.n||i+1)))}</button>`).join("")}</div>`
+     :`<div class="empty"><div class="spin"></div>جارٍ جلب الحلقات من مزوّدك…</div>`}</div>`:""}
+   ${rowHTML("محتوى مشابه",similar(c))}
+  </div>`;
+  d.classList.add("on");d.scrollTop=0;bindCards(d);
+  d.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act;
+   if(a==="play")openPlayer(c,1);
+   if(a==="close")closeDetail();
+   if(a==="fav"){S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];save();render()}
+   if(a==="later"){S.later=S.later.includes(id)?S.later.filter(x=>x!==id):[...S.later,id];save();render()}
+   if(a==="watched"){if(S.watched[id])delete S.watched[id];else{S.watched[id]=1;delete S.progress[id]}
+     save();toast(S.watched[id]?"أُخفي من الرئيسية":"عاد للرئيسية");render()}
+   if(a==="remind"){if(!S.reminders.includes(c.ar))S.reminders.push(c.ar);save();toast("سنذكّرك بالجديد من "+c.ar)}
+   if(a==="dl"){if(!S.downloads.includes(id))S.downloads.push(id);save();toast("أُضيف للتنزيلات (حسب حقوق المزوّد)")}
+   if(a==="rate"){S.ratings[id]=((S.ratings[id]||0)%5)+1;save();toast("تقييمك: "+S.ratings[id]+" من 5");render()}});
+  d.querySelectorAll("[data-ep]").forEach(b=>b.onclick=()=>openPlayer(c,+b.dataset.ep+1));
+ };
+ render();history.pushState({detail:id},"");
+ if(c.type==="مسلسل"&&c.remote&&!c.episodes){
+  try{eps=await fetchEpisodes(c);c.episodes=eps;render()}
+  catch(e){const el=$("#epList");if(el)el.innerHTML=`<div class="empty err">${esc(e.message||"تعذّر جلب الحلقات")}</div>`}
+ }
+}
 function closeDetail(){$("#detail").classList.remove("on")}
 let P=null;
-function openPlayer(c,ep=1,live=false){closeDetail();P={c,ep,live,t:(S.progress[c.id]||0)*600,total:600,playing:true,timer:null,nextTimer:null};
+function openPlayer(c,ep=1,live=false){
+ closeDetail();
+ const epObj=c.episodes&&c.episodes[ep-1];
+ const url=live?c.url:(epObj?epObj.url:c.url);
+ P={c,ep,live,url,t:(S.progress[c.id]||0)*600,total:600,playing:true,timer:null,nextTimer:null};
  $("#player").classList.add("on");history.pushState({player:1},"");
- $("#stage").style.background=`radial-gradient(ellipse at 50% 40%,hsl(${c.hue},50%,26%),#000 75%)`;
- $("#stage").innerHTML=`<div class="st">${c.ar}</div><div>${live?"بث مباشر تجريبي":c.type==="مسلسل"?`الحلقة ${ep} من ${c.eps}`:"فيلم"} · جودة ${S.quality} · ترجمة ${S.dualSub?"مزدوجة":"عربية"}</div>
- <div style="color:#cfe0ea">تشغيل تجريبي داخل التطبيق — البث الفعلي من اشتراكك المرخّص عند الربط</div>`;
- $("#hudTitle").textContent=c.ar+(c.type==="مسلسل"&&!live?` — الحلقة ${ep}`:"");
- $("#hudBtns").innerHTML=`
-  <button class="hbtn foc" data-p="back10">⏪ 10ث</button>
-  <button class="hbtn foc" data-p="toggle">⏸ إيقاف</button>
-  <button class="hbtn foc" data-p="fwd10">10ث ⏩</button>
-  <button class="hbtn foc" data-p="speed">السرعة ${S.speed}x</button>
-  <button class="hbtn foc" data-p="quality">الجودة: ${S.quality}</button>
-  <button class="hbtn foc" data-p="sub">الترجمة</button>
-  <button class="hbtn foc" data-p="pip">صورة داخل صورة</button>
-  <button class="hbtn foc" data-p="done">✓ أنهيته</button>
-  <button class="hbtn foc" data-p="exit">خروج</button>`;
- $$("#hudBtns [data-p]").forEach(b=>b.onclick=()=>playerAct(b.dataset.p,b));
- if(!S.history.includes(c.id))S.history.unshift(c.id);save();
- clearInterval(P.timer);P.timer=setInterval(tick,250);tick();
- const f=$("#hudBtns [data-p=toggle]");if(f)setTimeout(()=>f.focus(),60)}
-function tick(){if(!P)return;if(P.playing)P.t+=2.5*S.speed;
- const pct=Math.min(100,P.t/P.total*100);$("#seekFill").style.width=pct+"%";
- if(!P.live&&P.c.id.startsWith("ch")===false&&byId(P.c.id)){S.progress[P.c.id]=Math.min(.99,P.t/P.total);save()}
- const sb=$("#skipBtn");let label="";
- if(!P.live&&P.t>8&&P.t<55&&S.skipRecap&&P.ep>1)label="تخطي الملخص ⏭";
- else if(!P.live&&P.t>=55&&P.t<110&&S.skipIntro)label="تخطي المقدمة ⏭";
- else if(!P.live&&P.t>P.total-45&&S.skipCredits)label="تخطي شارة النهاية ⏭";
- sb.style.display=label?"block":"none";sb.textContent=label;
- if(P.t>=P.total)finishEpisode()}
+ if(!S.history.includes(c.id)){S.history.unshift(c.id);S.history=S.history.slice(0,40);save()}
+ const v=$("#video"),stage=$("#stage");
+ if(url){
+  stage.style.display="none";v.style.display="block";v.src=url;v.playbackRate=S.speed;
+  v.play().catch(()=>toast("اضغط تشغيل لبدء البث"));
+  v.ontimeupdate=()=>{updateTimes();updateSkip();
+    if(v.duration&&!live){S.progress[c.id]=Math.min(.99,v.currentTime/v.duration);save()}};
+  v.onended=()=>finishEpisode();
+ }else{
+  v.pause();v.removeAttribute("src");v.style.display="none";stage.style.display="flex";
+  stage.innerHTML=`${sceneSVG(c,true)}<div class="st">${esc(c.ar)}</div>
+   <div class="ss">${live?"بث مباشر":c.type==="مسلسل"?"الحلقة "+ep:""}</div>`;
+  clearInterval(P.timer);P.timer=setInterval(tick,1000);
+ }
+ $("#hudTitle").textContent=c.ar+(c.type==="مسلسل"&&!live?" — الحلقة "+ep:"")+(live?" — مباشر":"");
+ renderHud();updateSkip();
+}
+const IC={
+ play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+ back10:'<svg viewBox="0 0 24 24"><path d="M12 5V1L6 7l6 6V9a6 6 0 1 1-6 6H4a8 8 0 1 0 8-10z"/><text x="12" y="17.5" font-size="6.5" font-weight="900" text-anchor="middle">10</text></svg>',
+ fwd10:'<svg viewBox="0 0 24 24"><path d="M12 5V1l6 6-6 6V9a6 6 0 1 0 6 6h2a8 8 0 1 1-8-10z"/><text x="12" y="17.5" font-size="6.5" font-weight="900" text-anchor="middle">10</text></svg>',
+ next:'<svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM16 6h2.5v12H16z"/></svg>',
+ cc:'<svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm7.2 5.2A2.6 2.6 0 0 0 7.6 9a2.8 2.8 0 1 0 0 5.6c1.1 0 2-.5 2.6-1.3l-1.4-1a1.3 1.3 0 1 1 0-2.2c.4 0 .8.2 1 .5zm7 0A2.6 2.6 0 0 0 14.6 9a2.8 2.8 0 1 0 0 5.6c1.1 0 2-.5 2.6-1.3l-1.4-1a1.3 1.3 0 1 1 0-2.2c.4 0 .8.2 1 .5z" transform="scale(.92) translate(1 1)"/></svg>',
+ audio:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2zm-2-7.5v2.1a5.5 5.5 0 0 1 0 10.8v2.1a7.5 7.5 0 0 0 0-15z"/></svg>',
+ gear:'<svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>',
+ pip:'<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 11h7v6h-7z" fill-rule="evenodd"/></svg>',
+ full:'<svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg>'};
+let hudTimer=null;
+function showHud(){const pl=$("#player");pl.classList.remove("hudHidden");
+ clearTimeout(hudTimer);hudTimer=setTimeout(()=>pl.classList.add("hudHidden"),3500)}
+function fmtT(sec){if(!isFinite(sec)||sec<0)sec=0;sec=Math.floor(sec);
+ const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),x=sec%60;
+ return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")}
+function updateTimes(){if(!P)return;const v=$("#video");
+ const cur=P.url?(v.currentTime||0):P.t,total=P.url?(v.duration||0):P.total;
+ $("#tCur").textContent=fmtT(cur);
+ $("#tLeft").textContent="-"+fmtT(Math.max(0,total-cur));
+ $("#seekFill").style.width=(total?Math.min(100,cur/total*100):0)+"%"}
+function hudMenu(html){const m=$("#hudMenu");
+ if(!html){m.style.display="none";m.innerHTML="";return}
+ m.innerHTML=html;m.style.display="block";showHud()}
+function renderHud(){
+ const v=$("#video");
+ const btn=(a,icon,label,cls="")=>`<button class="hbtn ${cls}" data-h="${a}" aria-label="${label}">${icon}</button>`;
+ $("#hudBtns").innerHTML=
+  btn("cc",IC.cc,"الترجمة")+btn("audio",IC.audio,"الصوت")+
+  btn("back10",IC.back10,"إرجاع 10 ثوانٍ")+
+  btn("toggle",P.playing?IC.pause:IC.play,P.playing?"إيقاف":"تشغيل","main")+
+  btn("fwd10",IC.fwd10,"تقديم 10 ثوانٍ")+
+  (P.c.type==="مسلسل"&&!P.live?btn("next",IC.next,"الحلقة التالية"):"")+
+  btn("gear",IC.gear,"الجودة والإعدادات")+btn("pip",IC.pip,"صورة داخل صورة")+
+  btn("full",IC.full,"ملء الشاشة");
+ $$("#hudBtns [data-h]").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.h;showHud();
+  if(a==="toggle"){P.playing=!P.playing;if(P.url){P.playing?v.play():v.pause()}renderHud()}
+  if(a==="back10"){if(P.url)v.currentTime=Math.max(0,v.currentTime-10);else P.t=Math.max(0,P.t-10);updateTimes()}
+  if(a==="fwd10"){if(P.url)v.currentTime+=10;else P.t+=10;updateTimes()}
+  if(a==="next")openPlayer(P.c,P.ep+1);
+  if(a==="cc"){const tr=v.textTracks;let on=false;
+   for(let i=0;i<tr.length;i++){tr[i].mode=tr[i].mode==="showing"?"hidden":"showing";on=tr[i].mode==="showing"}
+   b.classList.toggle("on",on);toast(tr.length?(on?"الترجمة مفعّلة":"الترجمة متوقفة"):"لا ترجمة متاحة في هذا البث")}
+  if(a==="audio"){const at=v.audioTracks;
+   if(at&&at.length>1){let cur=0;for(let i=0;i<at.length;i++)if(at[i].enabled)cur=i;
+    const nx=(cur+1)%at.length;for(let i=0;i<at.length;i++)at[i].enabled=i===nx;
+    toast("المسار الصوتي "+(nx+1)+" من "+at.length)}
+   else toast("مسار صوتي واحد في هذا البث")}
+  if(a==="gear"){hudMenu([0.5,0.75,1,1.25,1.5,2].map(x=>
+    `<button data-speed="${x}" class="${S.speed===x?"on":""}"><span>السرعة</span><span dir="ltr">${x}x</span></button>`).join("")+
+    `<button data-q="1"><span>الجودة</span><span>تلقائي</span></button>`);
+   $$("#hudMenu [data-speed]").forEach(x=>x.onclick=()=>{S.speed=+x.dataset.speed;save();
+    v.playbackRate=S.speed;hudMenu("");toast("السرعة "+S.speed+"x")});
+   const q=$("#hudMenu [data-q]");if(q)q.onclick=()=>{hudMenu("");toast("الجودة تُضبط تلقائيًا حسب اتصالك")}}
+  if(a==="pip"){if(document.pictureInPictureEnabled&&v.requestPictureInPicture)
+    v.requestPictureInPicture().catch(()=>toast("صورة داخل صورة غير متاحة الآن"));
+   else toast("صورة داخل صورة غير متاحة في هذا الجهاز")}
+  if(a==="full"){const pl=$("#player");
+   if(document.fullscreenElement)document.exitFullscreen();
+   else if(pl.requestFullscreen)pl.requestFullscreen().catch(()=>{});
+   else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}
+ });
+ $("#hudBack").onclick=e=>{e.stopPropagation();closePlayer()};
+ $("#tapLayer").onclick=()=>{const pl=$("#player");
+  if(pl.classList.contains("hudHidden"))showHud();
+  else{P.playing=!P.playing;if(P.url){P.playing?v.play():v.pause()}renderHud();showHud()}};
+ $("#seek").onclick=e=>{e.stopPropagation();const r=e.currentTarget.getBoundingClientRect();
+  const ratio=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+  if(P.url&&v.duration)v.currentTime=ratio*v.duration;else P.t=ratio*P.total;updateTimes();showHud()};
+ updateTimes();showHud();
+}
+function updateSkip(){
+ const btn=$("#skipBtn");if(!P||P.live){btn.style.display="none";return}
+ const t=P.url?($("#video").currentTime||0):P.t;
+ let label="";
+ if(S.skipRecap&&t<25)label="تخطي الملخص";
+ else if(S.skipIntro&&t>=25&&t<95)label="تخطي المقدمة";
+ else if(S.skipCredits&&P.total-t<40)label="تخطي شارة النهاية";
+ btn.innerHTML="⏩";btn.setAttribute("aria-label",label);btn.style.display=label?"block":"none";
+ btn.onclick=()=>{if(P.url)$("#video").currentTime+=label.includes("مقدمة")?70:25;
+  else P.t+=label.includes("مقدمة")?70:25;toast("تم "+label);updateSkip()};
+}
+function tick(){if(!P||P.url)return;
+ if(P.playing)P.t+=2.5*S.speed;
+ updateTimes();
+ if(P.playing&&S.skipIntro&&P.t>=25&&P.t<30){P.t=95;toast("تخطّينا المقدمة تلقائيًا")}
+ updateSkip();
+ if(P.t>=P.total)finishEpisode();
+}
 function finishEpisode(){if(!P)return;const c=P.c;
- if(c.type==="مسلسل"&&P.ep<c.eps&&S.autoNext){let n=8;const box=$("#nextBox");box.style.display="block";
-  const upd=()=>{box.innerHTML=`<b>الحلقة التالية (${P.ep+1})</b> تبدأ بعد ${n} ثوانٍ<br>
-   <button class="hbtn foc" id="nextNow">تشغيل الآن</button> <button class="hbtn foc" id="nextCancel">إلغاء</button>`;
-   $("#nextNow").onclick=goNext;$("#nextCancel").onclick=()=>{clearInterval(P.nextTimer);box.style.display="none";closePlayer()}};
-  upd();clearInterval(P.timer);P.nextTimer=setInterval(()=>{n--;if(n<=0)goNext();else upd()},1000);
-  function goNext(){clearInterval(P.nextTimer);box.style.display="none";openPlayer(c,P.ep+1)}}
- else{markWatched(c);closePlayer();toast("انتهى — أُخفي من الرئيسية وستجد مشابهًا له في مكتبتك")}}
-function markWatched(c){if(byId(c.id)){S.watched[c.id]=1;delete S.progress[c.id];save()}}
-function playerAct(a,btn){if(!P)return;
- if(a==="toggle"){P.playing=!P.playing;btn.textContent=P.playing?"⏸ إيقاف":"▶ تشغيل"}
- if(a==="back10")P.t=Math.max(0,P.t-10);
- if(a==="fwd10")P.t=Math.min(P.total,P.t+10);
- if(a==="speed"){S.speed=S.speed>=2?0.5:S.speed+0.5;save();btn.textContent="السرعة "+S.speed+"x"}
- if(a==="quality"){const qs=["تلقائي","1080p","720p","480p"];S.quality=qs[(qs.indexOf(S.quality)+1)%qs.length];save();btn.textContent="الجودة: "+S.quality;toast("الجودة: "+S.quality)}
- if(a==="sub")toast(`ترجمة ${S.subSize} · ${S.subColor} · تأخير ${S.subDelay}ث${S.dualSub?" · مزدوجة":""}`);
- if(a==="pip")toast("صورة داخل صورة: تابع التصفح والمشاهدة معًا (تُفعّل كاملة مع البث الفعلي)");
- if(a==="done"){markWatched(P.c);closePlayer();toast("عُلّم كمشاهَد واختفى من الرئيسية")}
- if(a==="exit")closePlayer();tick()}
-$("#skipBtn").onclick=()=>{if(!P)return;P.t=P.t<55?56:P.t<110?112:P.total-2;toast("تم التخطي");tick()};
-function closePlayer(){if(P){clearInterval(P.timer);clearInterval(P.nextTimer)}P=null;
- $("#player").classList.remove("on");$("#nextBox").style.display="none";renderHome()}
-function tgl(key,label,desc){return `<div class="switchRow"><div><b>${label}</b>${desc?`<div style="color:var(--muted);font-size:.85em">${desc}</div>`:""}</div>
- <button class="tgl foc ${S[key]?"on":""}" data-tgl="${key}">${S[key]?"مفعّل":"متوقف"}</button></div>`}
-function seg(key,label,vals){return `<div class="switchRow"><b>${label}</b><div class="chips" style="margin:0">
- ${vals.map(v=>`<button class="chip foc ${String(S[key])===String(v)?"on":""}" data-seg="${key}" data-v="${v}">${v}</button>`).join("")}</div></div>`}
-function renderSettings(){$("#scr-settings").innerHTML=`<h1>الإعدادات</h1><p class="sub">كل اختيار يُحفظ تلقائيًا ويبقى بعد إعادة التشغيل</p>
- <div class="panel"><h3>🎨 ثيم التطبيق</h3><p class="sub" style="margin:8px 0 14px">مرّر على أي ثيم لمعاينته فورًا، واضغط موافق لاعتماده</p>
-  <div class="themeGrid">${THEMES.map(t=>`<button class="themeCard foc ${S.theme===t.id&&!S.autoTheme?"on":""}" data-theme="${t.id}">
-   <span class="swatches">${t.sw.map(s=>`<i style="background:${s}"></i>`).join("")}</span>
-   <b>${t.name}</b><div style="color:var(--muted);font-size:.85em;margin-top:4px">${t.desc}</div></button>`).join("")}</div>
-  ${tgl("autoTheme","الوضع التلقائي حسب الوقت","فاتح نهارًا، كحلي مساءً، أسود OLED آخر الليل")}</div>
- <div class="panel"><h3>العرض</h3>
-  ${seg("font","حجم الخط",[18,20,23,26])}${seg("poster","حجم الملصقات",[150,190,230])}
-  ${seg("density","كثافة العرض",["rows","grid"])}
-  <p class="sub" style="margin:8px 0">rows = صفوف تمرير أفقية · grid = شبكة كاملة</p></div>
- <div class="panel"><h3>التشغيل</h3>
-  ${tgl("skipIntro","تخطي المقدمة تلقائيًا")}${tgl("skipRecap","تخطي الملخص")}${tgl("skipCredits","تخطي شارة النهاية")}
-  ${tgl("autoNext","الانتقال التلقائي للحلقة التالية")}${tgl("spoiler","منع الحرق","تمويه صور ووصف الحلقات غير المشاهدة")}
-  ${seg("quality","الجودة الافتراضية",["تلقائي","1080p","720p","480p"])}</div>
- <div class="panel"><h3>الترجمة والصوت</h3>
-  ${seg("subSize","حجم الترجمة",["صغير","متوسط","كبير","ضخم"])}
-  ${seg("subColor","لون الترجمة",["أبيض","أصفر","سماوي"])}
-  ${seg("subBg","خلفية الترجمة",["شفاف","نصف شفافة","سوداء"])}
-  ${seg("subDelay","تزامن الترجمة (ثوانٍ)",[-2,-1,0,1,2])}
-  ${tgl("dualSub","ترجمة مزدوجة عربي + إنجليزي")}</div>
- <div class="panel"><h3>قوائم التشغيل والاشتراك</h3>
-  ${S.playlists.map((p,i)=>`<div class="kv"><span>${i===S.activeList?"●":"○"} ${p.name} <span style="color:var(--muted)">${p.server||"تجريبي"}</span></span>
-   <span><button class="chip foc" data-list="${i}">تفعيل</button>
-   ${S.playlists.length>1?`<button class="chip foc" data-dellist="${i}">حذف</button>`:""}</span></div>`).join("")}
-  <label>إضافة قائمة جديدة (اسمها)</label><input id="newListName" class="foc" placeholder="مثال: اشتراك العائلة">
-  <label>رابط الخادم أو M3U لاشتراكك المرخّص</label><input id="newListServer" class="foc" dir="ltr" placeholder="https://…">
-  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-   <button class="btn foc" id="addList">＋ إضافة قائمة</button>
-   <button class="btn foc" id="subStatus">فحص حالة الاشتراك</button></div>
-  <p class="sub" style="margin-top:12px">كلمات المرور لا تُحفظ ولا تُرسل لأي جهة. الربط الفعلي للبث يتم مع مزوّدك المرخّص.</p></div>
- <div class="panel"><h3>الملفات الشخصية وقفل الأطفال</h3>
-  <div class="kv"><span>الملف الحالي</span><b>${S.profile}</b></div>
-  <label>رقم قفل الأطفال (4 أرقام، اتركه فارغًا للإلغاء)</label>
-  <input id="kidsPin" class="foc" inputmode="numeric" maxlength="4" value="${S.kidsPin}" dir="ltr">
-  <div style="margin-top:14px"><button class="btn foc" id="savePin">حفظ الرقم</button></div></div>
- <div class="panel"><h3>النسخ الاحتياطي</h3>
-  <p class="sub" style="margin:8px 0">انسخ إعداداتك وقوائمك ومفضلتك كنص، والصقه في أي جهاز لاستعادتها</p>
-  <textarea id="backup" class="foc" rows="4" dir="ltr" placeholder="…"></textarea>
-  <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-   <button class="btn foc" id="expBtn">تصدير نسخة</button>
-   <button class="btn foc" id="impBtn">استعادة من النص</button>
-   <button class="btn foc" id="wipeBtn">مسح السجل والمشاهدات</button></div></div>`;
- $$("#scr-settings [data-theme]").forEach(b=>{
-  const preview=()=>{document.documentElement.dataset.theme=b.dataset.theme};
-  b.onfocus=preview;b.onmouseenter=preview;
-  b.onclick=()=>{S.theme=b.dataset.theme;S.autoTheme=false;save();applyTheme();
-   toast("اعتُمد ثيم: "+THEMES.find(t=>t.id===S.theme).name);renderSettings();
-   const nb=$(`#scr-settings [data-theme="${S.theme}"]`);if(nb)nb.focus()}});
- $$("#scr-settings [data-tgl]").forEach(b=>b.onclick=()=>{const k=b.dataset.tgl;S[k]=!S[k];save();applyTheme();renderSettings();
-  const nb=$(`#scr-settings [data-tgl="${k}"]`);if(nb)nb.focus()});
- $$("#scr-settings [data-seg]").forEach(b=>b.onclick=()=>{const k=b.dataset.seg;
-  S[k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;save();applyTheme();renderSettings();
-  const nb=$(`#scr-settings [data-seg="${k}"][data-v="${b.dataset.v}"]`);if(nb)nb.focus()});
- $$("#scr-settings [data-list]").forEach(b=>b.onclick=()=>{S.activeList=+b.dataset.list;save();toast("القائمة الفعّالة: "+S.playlists[S.activeList].name);renderSettings()});
- $$("#scr-settings [data-dellist]").forEach(b=>b.onclick=()=>{S.playlists.splice(+b.dataset.dellist,1);S.activeList=0;save();renderSettings()});
- $("#addList").onclick=()=>{const n=$("#newListName").value.trim()||"قائمة جديدة";
-  S.playlists.push({name:n,server:$("#newListServer").value.trim(),user:""});save();toast("أُضيفت القائمة");renderSettings()};
- $("#subStatus").onclick=()=>toast(`اشتراكك فعّال — باقي ${S.subDays} يومًا (فحص تجريبي)`);
- $("#savePin").onclick=()=>{S.kidsPin=$("#kidsPin").value.trim();save();toast(S.kidsPin?"فُعّل قفل الأطفال":"أُلغي قفل الأطفال")};
- $("#expBtn").onclick=()=>{$("#backup").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));toast("انسخ النص واحفظه في مكان آمن")};
- $("#impBtn").onclick=()=>{try{S=Object.assign(S,JSON.parse(decodeURIComponent(escape(atob($("#backup").value.trim())))));
-   save();applyTheme();toast("استُعيدت إعداداتك بنجاح");renderSettings()}catch(e){toast("النص غير صالح — تأكد من النسخ كاملًا")}};
- $("#wipeBtn").onclick=()=>{S.history=[];S.watched={};S.progress={};save();toast("مُسح السجل — عادت كل الأعمال للرئيسية")}}
+ if(c.type==="مسلسل"&&!P.live&&(c.episodes?P.ep<c.episodes.length:P.ep<(c.eps||1))){
+  if(!S.autoNext){closePlayer();return}
+  let n=5;const box=$("#nextBox");box.style.display="block";
+  const draw=()=>box.innerHTML=`<b>الحلقة التالية بعد ${n}…</b><div style="display:flex;gap:10px;margin-top:12px">
+   <button class="hbtn" id="nextNow">تشغيل الآن</button><button class="hbtn" id="nextCancel">إلغاء</button></div>`;
+  draw();
+  const go=()=>{clearInterval(P.nextTimer);box.style.display="none";openPlayer(c,P.ep+1)};
+  box.querySelector("#nextNow").onclick=go;
+  box.querySelector("#nextCancel").onclick=()=>{clearInterval(P.nextTimer);box.style.display="none";closePlayer()};
+  clearInterval(P.nextTimer);
+  P.nextTimer=setInterval(()=>{n--;if(n<=0)go();else draw();
+   const nn=box.querySelector("#nextNow");if(nn)nn.onclick=go;
+   const nc=box.querySelector("#nextCancel");if(nc)nc.onclick=()=>{clearInterval(P.nextTimer);box.style.display="none";closePlayer()}},1000);
+ }else{
+  S.watched[c.id]=1;delete S.progress[c.id];save();
+  toast("انتهى — أُخفي من الرئيسية");closePlayer();show("home",false);
+ }
+}
+function closePlayer(){if(P){clearInterval(P.timer);clearInterval(P.nextTimer)}
+ const v=$("#video");v.pause();v.removeAttribute("src");v.load();
+ P=null;clearTimeout(hudTimer);$("#player").classList.remove("on");$("#player").classList.remove("hudHidden");$("#nextBox").style.display="none";hudMenu("")}
+function tgl(key,label,desc){return `<div class="switchRow"><div><b>${label}</b>
+ ${desc?`<small>${desc}</small>`:""}</div>
+ <button class="tgl ${S[key]?"on":""}" data-tgl="${key}">${S[key]?"مفعّل":"متوقف"}</button></div>`}
+function renderSettings(){
+ $("#scr-settings").innerHTML=`<h1>الإعدادات</h1>
+  <p class="sub">كل اختيار يُحفظ تلقائيًا ويبقى بعد إعادة التشغيل</p>
+  <div class="panel"><h3>اشتراكي المرخّص</h3>
+   <p class="sub" style="margin:8px 0">${REMOTE
+     ?"متصل الآن بمزوّدك: "+CAT.length+" فيلمًا ومسلسلًا و"+CHANNELS.length+" قناة بتصنيفاتها وصورها."
+     :"أنت في الكتالوج التجريبي. اربط اشتراكك لتظهر قنواتك وأفلامك ومسلسلاتك الحقيقية."}</p>
+   ${REMOTE&&S.subInfo?`<div class="kv"><span>حالة الاشتراك</span><b>${esc(S.subInfo.status)}</b></div>
+   <div class="kv"><span>تاريخ الانتهاء</span><b>${S.subInfo.exp?new Date(S.subInfo.exp*1000).toLocaleDateString("ar"):"غير محدد"}</b></div>
+   <div class="kv"><span>الخادم</span><b dir="ltr">${esc(S.provider.server)}</b></div>
+   <div class="kv"><span>اسم المستخدم</span><b dir="ltr">${esc(S.provider.user)}</b></div>`:""}
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+    <button class="btn primary" id="reconnect">${REMOTE?"إعادة الاتصال / تغيير الاشتراك":"ربط اشتراكي"}</button>
+    ${REMOTE?`<button class="btn" id="disconnect">قطع الاتصال والعودة للتجريبي</button>`:""}
+   </div></div>
+  <div class="panel"><h3>الثيم</h3><p class="sub" style="margin:8px 0">اختر مظهر التطبيق — يُطبق فورًا</p>
+   <div class="themeGrid">${THEMES.map(t=>`<button class="themeCard ${S.theme===t.id?"on":""}" data-theme="${t.id}">
+    <span class="swatches">${t.sw.map(c=>`<i style="background:${c}"></i>`).join("")}</span>
+    ${t.name}<small>${t.desc}</small></button>`).join("")}</div>
+   ${tgl("autoTheme","الثيم التلقائي","فاتح نهارًا وليلي مساءً")}</div>
+  <div class="panel"><h3>المشاهدة</h3>
+   ${tgl("skipIntro","تخطي المقدمة تلقائيًا")}
+   ${tgl("skipRecap","تخطي الملخص")}
+   ${tgl("skipCredits","تخطي شارة النهاية")}
+   ${tgl("autoNext","الحلقة التالية تلقائيًا","مع عدّاد وإلغاء")}
+   ${tgl("spoiler","منع الحرق","تمويه الحلقات غير المشاهدة")}</div>
+  <div class="panel"><h3>الملف الشخصي والأمان</h3>
+   <div class="kv"><span>الملف الحالي</span><b>${esc(S.profile)}</b></div>
+   <div class="chips" style="margin-top:12px">${PROFILES.map(p=>
+    `<button class="chip ${S.profile===p[0]?"on":""}" data-profile="${p[0]}">${p[0]}</button>`).join("")}</div>
+   <label>رقم قفل الأطفال (4 أرقام، اتركه فارغًا للإيقاف)</label>
+   <input id="kidsPin" inputmode="numeric" maxlength="4" value="${esc(S.kidsPin)}" dir="ltr">
+   <button class="btn" id="savePin" style="margin-top:14px">حفظ الرقم</button></div>
+  <div class="panel"><h3>البيانات</h3>
+   <p class="sub" style="margin:8px 0">سجل المشاهدة والمفضلة والإعدادات محفوظة على جهازك فقط.</p>
+   <button class="btn" id="wipeBtn">مسح السجل والمشاهدات</button></div>`;
+ $$("#scr-settings [data-theme]").forEach(b=>b.onclick=()=>{S.theme=b.dataset.theme;save();applyTheme();renderSettings()});
+ $$("#scr-settings [data-tgl]").forEach(b=>b.onclick=()=>{S[b.dataset.tgl]=!S[b.dataset.tgl];save();applyTheme();renderSettings()});
+ $("#reconnect").onclick=()=>{showLogin()};
+ const dc=$("#disconnect");if(dc)dc.onclick=()=>{disconnectProvider();renderSettings();toast("عدت للكتالوج التجريبي")};
+ $$("#scr-settings [data-profile]").forEach(b=>b.onclick=()=>{
+   S.profile=b.dataset.profile;save();renderSettings();toast("أهلًا "+S.profile)});
+ $("#savePin").onclick=()=>{S.kidsPin=$("#kidsPin").value.trim();save();toast("حُفظ رقم القفل")};
+ $("#wipeBtn").onclick=()=>{S.history=[];S.watched={};S.progress={};save();toast("مُسح السجل — عادت كل الأعمال للرئيسية")};
+}
+/* ===== جلب المحتوى من اشتراك المستخدم المرخّص =====
+   كلمة المرور تبقى في ذاكرة الجلسة فقط، ولا تُرسل إلا لخادم المزود الذي أدخله المستخدم. */
+let SESSION={pass:""};
+const fetchWaiters={};let fetchSeq=0;
+const fetchParts={};
+window.__nativeFetchResult=(id,ok,status,text,part,total)=>{
+ const w=fetchWaiters[id];if(!w)return;
+ if(!ok){delete fetchWaiters[id];delete fetchParts[id];
+  w.reject(new Error(text||("خطأ شبكة "+status)));return}
+ if(!total||total<=1){delete fetchWaiters[id];w.resolve(text);return}
+ const buf=fetchParts[id]||(fetchParts[id]=new Array(total));
+ buf[part]=text;
+ if(buf.every(x=>x!==undefined)){delete fetchWaiters[id];delete fetchParts[id];w.resolve(buf.join(""))}
+};
+function nativeFetch(url){
+ return new Promise((resolve,reject)=>{
+  const bridge=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.mshghali;
+  if(!bridge){
+   fetch(url).then(async r=>{if(!r.ok)throw new Error("رد الخادم بخطأ "+r.status);resolve(await r.text())})
+    .catch(e=>reject(new Error("تعذّر الاتصال بالمزوّد: "+e.message)));
+   return;
+  }
+  const id="f"+(++fetchSeq);
+  fetchWaiters[id]={resolve,reject};
+  setTimeout(()=>{if(fetchWaiters[id]){delete fetchWaiters[id];
+   reject(new Error("انتهت مهلة الاتصال بالمزوّد — تحقق من الرابط والشبكة"))}},60000);
+  bridge.postMessage({type:"fetch",id,url});
+ });
+}
+const cleanBase=s=>String(s||"").trim().replace(/\/+$/,"");
+function guessScene(name,genre){
+ const n=norm(name+" "+(genre||""));
+ if(/بحر|نيل|ماء|شاط/.test(n))return"sea";
+ if(/صحر|رمل|بدو/.test(n))return"desert";
+ if(/فضاء|مجر|نجوم|قمر/.test(n))return"space";
+ if(/رعب|ظلام|بيت/.test(n))return"horror";
+ if(/أطفال|كرتون|انمي/.test(n))return"cloud";
+ if(/رياض|كرة|مبار/.test(n))return"stadium";
+ if(/طبخ|مطبخ|اكل/.test(n))return"kitchen";
+ if(/أخبار|خبر/.test(n))return"city";
+ return"city";
+}
+function parseYear(name){const m=String(name).match(/(19|20)\d{2}/);return m?+m[0]:0}
+function cleanName(name){return String(name||"").replace(/\s*[\[(](19|20)\d{2}[\])]\s*/g,"").trim()||String(name||"بدون اسم")}
+async function connectXtream(server,user,pass){
+ let base=cleanBase(server);
+ if(!/^https?:\/\//i.test(base))base="http://"+base;
+ base=base.replace(/\/(player_api\.php|get\.php).*$/i,"").replace(/\/+$/,"");
+ if(!/^https?:\/\/[^\s/]+/i.test(base))throw new Error("رابط الخادم غير صالح — مثال: http://provider.example:8080");
+ const api=a=>`${base}/player_api.php?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}${a?"&action="+a:""}`;
+ const auth=JSON.parse(await nativeFetch(api("")));
+ if(!auth||!auth.user_info||Number(auth.user_info.auth)!==1)
+  throw new Error("رفض المزوّد بيانات الدخول — تحقق من اسم المستخدم وكلمة المرور");
+ const ui=auth.user_info;
+ if(ui.status&&!/active/i.test(ui.status))
+  throw new Error("حسابك عند المزوّد غير مفعّل (الحالة: "+ui.status+") — تواصل مع مزوّدك");
+ S.subInfo={status:ui.status||"Active",exp:ui.exp_date?Number(ui.exp_date):null,
+  maxConn:ui.max_connections||"",isTrial:ui.is_trial||"0"};save();
+ const get=async a=>{try{const v=JSON.parse(await nativeFetch(api(a)));return Array.isArray(v)?v:[]}catch(e){return[]}};
+ const [liveCats,vodCats,serCats,live,vod,series]=await Promise.all([
+  get("get_live_categories"),get("get_vod_categories"),get("get_series_categories"),
+  get("get_live_streams"),get("get_vod_streams"),get("get_series")]);
+ const catName=(list,id)=>{const c=list.find(x=>String(x.category_id)===String(id));return c?c.category_name:""};
+ const items=[],chans=[];
+ for(const s of live.slice(0,4000))chans.push({id:"xl"+s.stream_id,ar:cleanName(s.name),en:s.name,
+  type:"قناة",genre:catName(liveCats,s.category_id),cat:catName(liveCats,s.category_id),
+  origin:"",year:0,rating:0,hue:(s.stream_id*37)%360,scene:guessScene(s.name,catName(liveCats,s.category_id)),
+  cover:s.stream_icon||"",now:"بث مباشر",url:`${base}/live/${encodeURIComponent(user)}/${encodeURIComponent(pass)}/${s.stream_id}.m3u8`});
+ for(const s of vod.slice(0,6000)){const cn=catName(vodCats,s.category_id);
+  items.push({id:"xv"+s.stream_id,ar:cleanName(s.name),en:s.name,type:"فيلم",genre:cn,cat:cn,
+   origin:"",year:parseYear(s.name),rating:parseFloat(s.rating)||0,hue:(s.stream_id*53)%360,
+   scene:guessScene(s.name,cn),cover:s.stream_icon||"",desc:"",remote:true,
+   url:`${base}/movie/${encodeURIComponent(user)}/${encodeURIComponent(pass)}/${s.stream_id}.${s.container_extension||"mp4"}`})}
+ for(const s of series.slice(0,4000)){const cn=catName(serCats,s.category_id);
+  items.push({id:"xs"+s.series_id,ar:cleanName(s.name),en:s.name,type:"مسلسل",genre:cn,cat:cn,
+   origin:"",year:parseYear(s.releaseDate||s.name),rating:parseFloat(s.rating)||0,hue:(s.series_id*71)%360,
+   scene:guessScene(s.name,cn),cover:s.cover||"",desc:s.plot||"",cast:s.cast||"",remote:true,
+   seriesId:s.series_id,eps:0})}
+ if(!items.length&&!chans.length)throw new Error("تم الدخول لكن المزوّد لم يرجع أي محتوى");
+ CAT=items;CHANNELS=chans;REMOTE=true;
+ REMOTE_CATS=[...vodCats,...serCats,...liveCats].map(c=>({name:c.category_name}))
+  .filter((c,i,a)=>c.name&&a.findIndex(x=>x.name===c.name)===i);
+ SESSION={pass,base,user};
+ return{items:items.length,chans:chans.length};
+}
+async function fetchEpisodes(c){
+ if(!SESSION.base)throw new Error("أعد الاتصال باشتراكك لجلب الحلقات");
+ const url=`${SESSION.base}/player_api.php?username=${encodeURIComponent(SESSION.user)}&password=${encodeURIComponent(SESSION.pass)}&action=get_series_info&series_id=${c.seriesId}`;
+ const info=JSON.parse(await nativeFetch(url));
+ const eps=[];
+ const seasons=info&&info.episodes?Object.values(info.episodes):[];
+ for(const season of seasons)for(const e of season)
+  eps.push({n:e.episode_num,title:e.title||("الحلقة "+e.episode_num),
+   url:`${SESSION.base}/series/${encodeURIComponent(SESSION.user)}/${encodeURIComponent(SESSION.pass)}/${e.id}.${e.container_extension||"mp4"}`});
+ if(!eps.length)throw new Error("لا حلقات متاحة لهذا المسلسل عند المزوّد");
+ return eps;
+}
+function parseM3U(text){
+ const lines=text.split(/\r?\n/),items=[],chans=[];let cur=null;
+ for(const line of lines){
+  if(line.startsWith("#EXTINF")){
+   const attr=k=>{const m=line.match(new RegExp(k+'="([^"]*)"'));return m?m[1]:""};
+   cur={name:line.slice(line.lastIndexOf(",")+1).trim(),logo:attr("tvg-logo"),group:attr("group-title")||"عام"};
+  }else if(cur&&/^https?:\/\//i.test(line.trim())){
+   const url=line.trim(),g=cur.group,n=cur.name;
+   const isSeries=/مسلسل|series|season|s\d{1,2}e\d{1,3}|حلقة/i.test(g+" "+n);
+   const isMovie=/فيلم|أفلام|movie|film|vod|سينما/i.test(g)&&!/قناة|live|مباشر/i.test(g);
+   const base={ar:cleanName(n),en:n,genre:g,cat:g,origin:"",year:parseYear(n),rating:0,
+    hue:(items.length+chans.length)*47%360,scene:guessScene(n,g),cover:cur.logo,url,remote:true,desc:""};
+   if(isSeries)items.push({...base,id:"ms"+items.length,type:"مسلسل",eps:1,episodes:[{n:1,title:n,url}]});
+   else if(isMovie)items.push({...base,id:"mv"+items.length,type:"فيلم"});
+   else chans.push({...base,id:"mc"+chans.length,type:"قناة",now:"بث مباشر"});
+   cur=null;
+  }
+ }
+ return{items,chans};
+}
+async function connectM3U(url){
+ if(!/^https?:\/\//i.test(url.trim()))throw new Error("رابط M3U يجب أن يبدأ بـ http:// أو https://");
+ const text=await nativeFetch(url.trim());
+ if(!text.includes("#EXTM3U")&&!text.includes("#EXTINF"))
+  throw new Error("الرابط لا يحتوي قائمة M3U صالحة — تحقق من الرابط أو انتهاء الاشتراك");
+ const{items,chans}=parseM3U(text);
+ if(!items.length&&!chans.length)throw new Error("القائمة فارغة أو غير مدعومة");
+ CAT=items;CHANNELS=chans;REMOTE=true;
+ REMOTE_CATS=[...new Set([...items,...chans].map(c=>c.cat).filter(Boolean))].map(name=>({name}));
+ SESSION={pass:""};
+ return{items:items.length,chans:chans.length};
+}
+function disconnectProvider(){
+ CAT=DEMO.slice();CHANNELS=DEMO_CH.slice();REMOTE=false;REMOTE_CATS=[];SESSION={pass:""};
+ S.provider={mode:"demo",server:"",user:"",pass:"",m3u:""};S.subInfo=null;save();updateBadge();
+}
+function updateBadge(){$("#srcBadge").textContent=REMOTE
+ ?(S.subInfo&&S.subInfo.exp?"ينتهي "+new Date(S.subInfo.exp*1000).toLocaleDateString("ar"):"متصل")
+ :"وضع التجربة"}
+const QRGen=(()=>{const EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d}
+for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+const gmul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+function rsDivisor(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;
+ for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=gmul(r[j],root);
+  if(j+1<r.length)r[j]^=r[j+1]}root=gmul(root,2)}return r}
+function rsRemainder(data,div){const r=new Array(div.length).fill(0);
+ for(const b of data){const f=b^r.shift();r.push(0);
+  div.forEach((c,i)=>{r[i]^=gmul(c,f)})}return r}
+// [total codewords, EC codewords per block, number of blocks] for ECC level M
+const TABLE={1:[26,10,1],2:[44,16,1],3:[70,26,1],4:[100,18,2],5:[134,24,2],6:[172,16,4]};
+const ALIGN={1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34]};
+const REMAINDER={1:0,2:7,3:7,4:7,5:7,6:7};
+function encode(text){
+ const bytes=[...new TextEncoder().encode(text)];
+ let ver=0,dataCw=0,ecLen=0,numBlocks=0;
+ for(let v=1;v<=6;v++){const[t,ec,nb]=TABLE[v];const dc=t-ec*nb;
+  if(4+8+bytes.length*8<=dc*8){ver=v;dataCw=dc;ecLen=ec;numBlocks=nb;break}}
+ if(!ver)throw new Error("text too long");
+ const bits=[];const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1)};
+ push(0b0100,4);push(bytes.length,8);bytes.forEach(b=>push(b,8));
+ push(0,Math.min(4,dataCw*8-bits.length));
+ while(bits.length%8)bits.push(0);
+ for(let pad=0xec;bits.length<dataCw*8;pad^=0xec^0x11)push(pad,8);
+ const data=[];for(let i=0;i<bits.length;i+=8){let b=0;
+  for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+ const perBlock=dataCw/numBlocks,div=rsDivisor(ecLen),blocks=[];
+ for(let i=0;i<numBlocks;i++){const blk=data.slice(i*perBlock,(i+1)*perBlock);
+  blocks.push({data:blk,ec:rsRemainder(blk,div)})}
+ const out=[];
+ for(let i=0;i<perBlock;i++)blocks.forEach(b=>out.push(b.data[i]));
+ for(let i=0;i<ecLen;i++)blocks.forEach(b=>out.push(b.ec[i]));
+ const outBits=[];out.forEach(b=>{for(let i=7;i>=0;i--)outBits.push((b>>>i)&1)});
+ for(let i=0;i<REMAINDER[ver];i++)outBits.push(0);
+ // Build matrix
+ const size=17+4*ver;
+ const mod=Array.from({length:size},()=>new Array(size).fill(null));
+ const isFunc=Array.from({length:size},()=>new Array(size).fill(false));
+ const set=(xx,yy,v)=>{if(0<=xx&&xx<size&&0<=yy&&yy<size){mod[yy][xx]=v;isFunc[yy][xx]=true}};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+   const d=Math.max(Math.abs(dx),Math.abs(dy));
+   set(cx+dx,cy+dy,d!==2&&d!==4)}};
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ const align=ALIGN[ver];
+ for(const ay of align)for(const ax of align){
+  if((ax===6&&ay===6)||(ax===6&&ay===size-7)||(ax===size-7&&ay===6))continue;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)
+   set(ax+dx,ay+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+ // reserve format info areas
+ for(let i=0;i<9;i++){if(!isFunc[8][i])set(i,8,false);if(!isFunc[i][8])set(8,i,false)}
+ for(let i=0;i<8;i++){set(size-1-i,8,false);set(8,size-1-i,false)}
+ set(8,size-8,true); // dark module
+ // place data bits
+ let bi=0;
+ for(let right=size-1;right>=1;right-=2){if(right===6)right=5;
+  for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){
+   const xx=right-j,upward=((right+1)&2)===0;
+   const yy=upward?size-1-vert:vert;
+   if(!isFunc[yy][xx]){mod[yy][xx]=bi<outBits.length?outBits[bi]===1:false;bi++}}}
+ const maskFn=[(xx,yy)=>(xx+yy)%2===0,(xx,yy)=>yy%2===0,(xx,yy)=>xx%3===0,
+  (xx,yy)=>(xx+yy)%3===0,(xx,yy)=>(Math.floor(xx/3)+Math.floor(yy/2))%2===0,
+  (xx,yy)=>(xx*yy)%2+(xx*yy)%3===0,
+  (xx,yy)=>((xx*yy)%2+(xx*yy)%3)%2===0,
+  (xx,yy)=>((xx+yy)%2+(xx*yy)%3)%2===0];
+ function drawFormat(m,mask){
+  const dataFmt=(0b00<<3)|mask; // ECC level M indicator = 00
+  let rem=dataFmt;for(let i=0;i<10;i++)rem=(rem<<1)^(((rem>>>9)&1)*0x537);
+  const bitsFmt=((dataFmt<<10)|rem)^0x5412;
+  const get=i=>((bitsFmt>>>i)&1)!==0;
+  for(let i=0;i<=5;i++)m[i][8]=get(i);
+  m[7][8]=get(6);m[8][8]=get(7);m[8][7]=get(8);
+  for(let i=9;i<15;i++)m[8][14-i]=get(i);
+  for(let i=0;i<8;i++)m[8][size-1-i]=get(i);
+  for(let i=8;i<15;i++)m[size-15+i][8]=get(i);
+  m[size-8][8]=true}
+ function penalty(m){
+  let score=0;const lines=[];
+  for(let y=0;y<size;y++)lines.push(m[y]);
+  for(let xx=0;xx<size;xx++)lines.push(m.map(r=>r[xx]));
+  for(const line of lines){let run=1;
+   for(let i=1;i<=size;i++){if(i<size&&line[i]===line[i-1])run++;
+    else{if(run>=5)score+=3+(run-5);run=1}}}
+  for(let y=0;y<size-1;y++)for(let xx=0;xx<size-1;xx++)
+   if(m[y][xx]===m[y][xx+1]&&m[y][xx]===m[y+1][xx]&&m[y][xx]===m[y+1][xx+1])score+=3;
+  const pat=[true,false,true,true,true,false,true,false,false,false,false];
+  const patR=[...pat].reverse();
+  for(const line of lines)for(let i=0;i+11<=size;i++){
+   const seg=line.slice(i,i+11);
+   if(pat.every((v,j)=>seg[j]===v)||patR.every((v,j)=>seg[j]===v))score+=40}
+  let dark=0;m.forEach(r=>r.forEach(v=>{if(v)dark++}));
+  const pct=dark*100/(size*size);
+  score+=Math.floor(Math.abs(pct-50)/5)*10;
+  return score}
+ let best=null,bestScore=Infinity;
+ for(let mask=0;mask<8;mask++){
+  const m=mod.map((row,y)=>row.map((v,xx)=>
+   !isFunc[y][xx]&&maskFn[mask](xx,y)?!v:v));
+  drawFormat(m,mask);
+  const s=penalty(m);
+  if(s<bestScore){bestScore=s;best=m}}
+ return best}
+return{encode}})();
+
 const PROFILES=[["محمد",210],["العائلة",150],["أطفال",35],["ضيف",280]];
-function drawQR(){const c=$("#qr").getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,190,190);c.fillStyle="#12202f";
- let seed=987654;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
- for(let y=0;y<21;y++)for(let x=0;x<21;x++)if(rnd()>.52)c.fillRect(10+x*8,10+y*8,8,8);
- [[10,10],[146,10],[10,146]].forEach(([x,y])=>{c.fillStyle="#12202f";c.fillRect(x,y,34,34);
-  c.fillStyle="#fff";c.fillRect(x+6,y+6,22,22);c.fillStyle="#12202f";c.fillRect(x+12,y+12,10,10)});
- $("#pairCode").textContent="M-"+Math.floor(1000+Math.random()*9000)}
-function enterApp(){$("#login").style.display="none";$("#app").style.display="flex";show("home",false);
- history.replaceState({scr:"home"},"")}
-function initLogin(){drawQR();
- $("#profiles").innerHTML=PROFILES.map(p=>`<button class="profile foc" data-prof="${p[0]}">
-  <div class="avatar" style="background:linear-gradient(140deg,hsl(${p[1]},55%,42%),hsl(${p[1]+40},60%,24%))">${p[0][0]}</div>${p[0]}</button>`).join("");
- $$("#profiles [data-prof]").forEach(b=>b.onclick=()=>{S.profile=b.dataset.prof;save();enterApp();
-  toast("أهلًا "+S.profile)});
- $("#pairBtn").onclick=enterApp;$("#demoBtn").onclick=enterApp;
- $("#manualBtn").onclick=()=>{const srv=$("#inServer").value.trim();
-  if(srv){S.playlists[S.activeList].server=srv;S.playlists[S.activeList].user=$("#inUser").value.trim();save()}
-  $("#inPass").value="";enterApp();toast("تم الدخول — لم تُحفظ كلمة المرور")};
- setTimeout(()=>$("#pairBtn").focus(),80)}
-document.addEventListener("click",e=>{const n=e.target.closest("[data-nav]");if(n)show(n.dataset.nav)});
-window.addEventListener("popstate",e=>{const st=e.state||{};
- if($("#player").classList.contains("on")){closePlayer();return}
- if($("#detail").classList.contains("on")){closeDetail();return}
- if(st.scr)show(st.scr,false)});
-function focusables(){const scope=$("#player").classList.contains("on")?$("#player"):
- $("#detail").classList.contains("on")?$("#detail"):
- $("#login").style.display!=="none"?$("#login"):document;
- return [...scope.querySelectorAll(".foc,input,textarea,select")].filter(el=>el.offsetParent!==null||el===document.activeElement)}
-document.addEventListener("keydown",e=>{
- const k=e.key;
- if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(k)){
-  const els=focusables();if(!els.length)return;e.preventDefault();
-  const cur=document.activeElement;if(!els.includes(cur)){els[0].focus();return}
-  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-  let best=null,bestScore=1e18;
-  els.forEach(el=>{if(el===cur)return;const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
-   const dx=x-cx,dy=y-cy;let ok=false,primary=0,secondary=0;
-   if(k==="ArrowDown"&&dy>8){ok=true;primary=dy;secondary=Math.abs(dx)}
-   if(k==="ArrowUp"&&dy<-8){ok=true;primary=-dy;secondary=Math.abs(dx)}
-   if(k==="ArrowLeft"&&dx<-8){ok=true;primary=-dx;secondary=Math.abs(dy)}
-   if(k==="ArrowRight"&&dx>8){ok=true;primary=dx;secondary=Math.abs(dy)}
-   if(ok){const score=primary+secondary*2.2;if(score<bestScore){bestScore=score;best=el}}});
-  if(best){best.focus();best.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})}}
- if(k==="Enter"&&document.activeElement&&document.activeElement.classList.contains("card"))document.activeElement.click();
- if(k==="Escape"||k==="Backspace"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){
-  if($("#player").classList.contains("on"))closePlayer();
-  else if($("#detail").classList.contains("on"))closeDetail()}});
-applyTheme();initLogin();
-if(S.remember&&store.get("entered",false)){/* يبقى تسجيل الدخول ظاهرًا للاختيار السريع */}
-$("#pairBtn").addEventListener("click",()=>store.set("entered",true));
+function showLogin(){$("#app").style.display="none";$("#login").style.display="flex";
+ $("#inServer").value=S.provider.server||"";$("#inUser").value=S.provider.user||"";
+ $("#inPass").value=S.provider.pass||"";$("#loginMsg").innerHTML=""}
+function enterApp(){$("#login").style.display="none";$("#app").style.display="flex";
+ updateBadge();show("home",false);history.replaceState({scr:"home"},"")}
+async function doConnect(){
+ const msg=$("#loginMsg");
+ msg.innerHTML=`<div class="spin"></div><p class="sub" style="text-align:center">جارٍ التحقق من حسابك وجلب التصنيفات والصور…</p>`;
+ try{
+  const server=$("#inServer").value,user=$("#inUser").value.trim(),pass=$("#inPass").value;
+  if(!server.trim()||!user||!pass)throw new Error("أدخل رابط الخادم واسم المستخدم وكلمة المرور");
+  const r=await connectXtream(server,user,pass);
+  S.provider={mode:"xtream",server:SESSION.base,user,pass,m3u:""};save();
+  msg.innerHTML="";enterApp();
+  toast("تم الدخول: "+r.items+" فيلمًا ومسلسلًا و"+r.chans+" قناة");
+ }catch(e){
+  msg.innerHTML=`<div class="panel" style="text-align:start"><p class="err">${esc(e.message||"فشل الاتصال")}</p>
+   <div style="display:flex;gap:10px;margin-top:14px">
+   <button class="btn primary" id="retryBtn" style="flex:1">إعادة المحاولة</button>
+   <button class="btn" id="editBtn" style="flex:1">تعديل البيانات</button></div></div>`;
+  $("#retryBtn").onclick=doConnect;
+  $("#editBtn").onclick=()=>{$("#loginMsg").innerHTML="";$("#inServer").click()};
+ }
+}
+function initLogin(){
+ $("#xtreamBtn").onclick=doConnect;
+ $("#demoBtn").onclick=()=>{disconnectProvider();enterApp()};
+ $("#inServer").value=S.provider.server||"";
+ $("#inUser").value=S.provider.user||"";
+ $("#inPass").value=S.provider.pass||"";
+ if(S.provider.mode==="xtream"&&S.provider.server&&S.provider.user&&S.provider.pass){
+  doConnect();
+ }
+}
+/* لوحة المفاتيح لا تظهر إلا عند الضغط على الخانة نفسها */
+function guardInput(el){
+ if(!el||el.dataset.kbGuard)return;el.dataset.kbGuard="1";
+ el.readOnly=true;
+ el.addEventListener("click",()=>{el.readOnly=false;el.focus()});
+ el.addEventListener("blur",()=>{el.readOnly=true});
+ el.addEventListener("keydown",e=>{if(e.key==="Enter")el.blur()});
+}
+function setupKeyboardGuard(){
+ const apply=()=>$$("#login input,#scr-settings input").forEach(guardInput);
+ apply();new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});
+}
+window.addEventListener("popstate",()=>{
+ if($("#player").classList.contains("on"))closePlayer();
+ else if($("#detail").classList.contains("on"))closeDetail();
+});
+applyTheme();setupKeyboardGuard();initLogin();
 </script>
 </body>
 </html>
