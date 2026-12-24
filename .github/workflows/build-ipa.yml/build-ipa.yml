@@ -1,0 +1,93 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  build-unsigned-ipa:
+    name: Build unsigned IPA
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore app icons from base64
+        run: |
+          set -euo pipefail
+          ICON_DIR="Mshghali/Assets.xcassets/AppIcon.appiconset"
+          mkdir -p "$ICON_DIR"
+          base64 -D -i icons/icon-1024.png.b64 -o "$ICON_DIR/icon-1024.png"
+          for SIZE in 20 29 40 58 60 76 80 87 120 152 167 180; do
+            sips -z "$SIZE" "$SIZE" "$ICON_DIR/icon-1024.png" --out "$ICON_DIR/icon-$SIZE.png" >/dev/null
+          done
+          ls -lh "$ICON_DIR"
+
+      - name: Select latest Xcode
+        run: |
+          set -euo pipefail
+          LATEST_XCODE="$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -n 1)"
+          if [ -z "$LATEST_XCODE" ]; then
+            echo "No Xcode found on this runner" >&2
+            exit 1
+          fi
+          echo "Using $LATEST_XCODE"
+          sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          xcodebuild -version
+
+      - name: Build app without code signing
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Mshghali.xcodeproj \
+            -scheme Mshghali \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="$(find build/Build/Products -maxdepth 3 -name '*.app' -type d | head -n 1)"
+          if [ -z "$APP_PATH" ]; then
+            echo "Built .app not found under build/Build/Products" >&2
+            find build -maxdepth 5 -type d | head -n 50 >&2
+            exit 1
+          fi
+          echo "Packaging $APP_PATH"
+          rm -rf Payload mshghali-unsigned.ipa
+          mkdir Payload
+          cp -R "$APP_PATH" Payload/
+          zip -qry mshghali-unsigned.ipa Payload
+          ls -lh mshghali-unsigned.ipa
+          unzip -l mshghali-unsigned.ipa | head -n 30
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mshghali-unsigned-ipa
+          path: mshghali-unsigned.ipa
+          if-no-files-found: error
+
+      - name: Publish unsigned IPA as GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="v1.0.0-unsigned"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" mshghali-unsigned.ipa --clobber
+          else
+            gh release create "$TAG" mshghali-unsigned.ipa \
+              --title "مشغّلي 1.0.0 (IPA غير موقّع)" \
+              --notes "ملف IPA غير موقّع لتطبيق مشغّلي. وقّعه بشهادة المطوّر الخاصة بك في ESign ثم ثبّته. لا تشارك شهادتك مع أي أحد."
+          fi
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size) bytes \(.url)"'
